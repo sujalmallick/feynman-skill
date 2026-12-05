@@ -53,7 +53,7 @@ def resolve_target(
     spec = AGENT_PATHS[agent][scope]
     if scope == "project":
         allowed_base = project_root.resolve()
-        raw_target = Path(os.path.abspath(project_root / spec))
+        raw_target = Path(os.path.abspath(allowed_base / spec))
     else:
         allowed_base = (home_dir or Path.home()).resolve()
         rel_user = spec[2:] if spec.startswith("~/") else spec
