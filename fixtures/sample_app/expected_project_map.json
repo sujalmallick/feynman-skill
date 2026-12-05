@@ -1,0 +1,705 @@
+{
+  "schema_version": "1.0.0",
+  "scanner_version": "0.1.0",
+  "mode": "script",
+  "generated_at": "2026-12-05T16:25:00Z",
+  "git_commit": null,
+  "stack": {
+    "languages": [
+      {
+        "name": "python",
+        "version": null,
+        "files_count": 6,
+        "evidence": { "file": "backend/app/main.py", "line": 1 },
+        "confidence": "verified"
+      },
+      {
+        "name": "typescript",
+        "version": "^5.5.3",
+        "files_count": 4,
+        "evidence": { "file": "frontend/package.json", "line": 17 },
+        "confidence": "verified"
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "react",
+        "version": "^18.3.1",
+        "role": "frontend",
+        "evidence": { "file": "frontend/package.json", "line": 11 },
+        "confidence": "verified"
+      },
+      {
+        "name": "vite",
+        "version": "^5.4.1",
+        "role": "build",
+        "evidence": { "file": "frontend/package.json", "line": 18 },
+        "confidence": "verified"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.115.0",
+        "role": "backend",
+        "evidence": { "file": "backend/requirements.txt", "line": 1 },
+        "confidence": "verified"
+      },
+      {
+        "name": "sqlalchemy",
+        "version": "2.0.35",
+        "role": "orm",
+        "evidence": { "file": "backend/requirements.txt", "line": 2 },
+        "confidence": "verified"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.9.2",
+        "role": "other",
+        "evidence": { "file": "backend/requirements.txt", "line": 4 },
+        "confidence": "verified"
+      }
+    ],
+    "package_managers": [
+      {
+        "name": "npm",
+        "manifest_file": "frontend/package.json",
+        "evidence": { "file": "frontend/package.json", "line": 1 },
+        "confidence": "verified"
+      },
+      {
+        "name": "pip",
+        "manifest_file": "backend/requirements.txt",
+        "evidence": { "file": "backend/requirements.txt", "line": 1 },
+        "confidence": "verified"
+      }
+    ]
+  },
+  "entrypoints": [
+    {
+      "kind": "frontend",
+      "path": "frontend/src/main.tsx",
+      "symbol": null,
+      "evidence": { "file": "frontend/index.html", "line": 10 },
+      "confidence": "inferred"
+    },
+    {
+      "kind": "backend",
+      "path": "backend/app/main.py",
+      "symbol": "app",
+      "evidence": { "file": "backend/app/main.py", "line": 6 },
+      "confidence": "verified"
+    }
+  ],
+  "files": [
+    {
+      "path": "backend/app/database.py",
+      "language": "python",
+      "loc": 19,
+      "sha256": "fa01ce28007047a39a31f1164e91a4b9999a7ee6f152014320f980e05bf87bd0",
+      "line_ending": "LF",
+      "evidence": { "file": "backend/app/database.py", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "backend/app/legacy_notes.py",
+      "language": "python",
+      "loc": 3,
+      "sha256": "779b4044bd31d32a7cfbbe84631189e806046aadabd913cb342b6176404b1b7a",
+      "line_ending": "LF",
+      "evidence": { "file": "backend/app/legacy_notes.py", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "backend/app/main.py",
+      "language": "python",
+      "loc": 20,
+      "sha256": "4a3a5285d9a9afe517b63371a700cabad19f4b2a512b8f9932e82e444925d160",
+      "line_ending": "LF",
+      "evidence": { "file": "backend/app/main.py", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "backend/app/models.py",
+      "language": "python",
+      "loc": 24,
+      "sha256": "1425879062cdcfb5df3b89722371e978a0dad9c68c8c4b9a7a0048a945617c4d",
+      "line_ending": "LF",
+      "evidence": { "file": "backend/app/models.py", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "backend/app/routes/tasks.py",
+      "language": "python",
+      "loc": 54,
+      "sha256": "db698d13caca721ef30812eb4018e31c25dc77bd427d917d1f2930bbad99f27a",
+      "line_ending": "LF",
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "backend/app/services/task_service.py",
+      "language": "python",
+      "loc": 31,
+      "sha256": "0197909bcaf31d4a35d551454e2c9e709cc8bb76ef2a36309e5473adbe4f81c7",
+      "line_ending": "CRLF",
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "language": "text",
+      "loc": 4,
+      "sha256": "22002d6cd82ff4d911169d90bc3f6e61cdbb33c7a80397076447fc8f66d09930",
+      "line_ending": "LF",
+      "evidence": { "file": "backend/requirements.txt", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "frontend/index.html",
+      "language": "html",
+      "loc": 12,
+      "sha256": "2bd21e6880749d946137c33bebbd18537981584d856a100de0790a2c5c910392",
+      "line_ending": "LF",
+      "evidence": { "file": "frontend/index.html", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "frontend/package.json",
+      "language": "json",
+      "loc": 20,
+      "sha256": "22453e67e4e77a218ca7a72afcb97c690307d3f1cdf6729c5ab6982b069f1e95",
+      "line_ending": "LF",
+      "evidence": { "file": "frontend/package.json", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "language": "typescript",
+      "loc": 48,
+      "sha256": "55e74238405aa6df260e8311f8fd3f3b76076258a9565047a58a188e9db7dc0f",
+      "line_ending": "LF",
+      "evidence": { "file": "frontend/src/App.tsx", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "frontend/src/api/client.ts",
+      "language": "typescript",
+      "loc": 7,
+      "sha256": "509dff038c53bfac0037e47f9bdc357067a132cdcfbf6b0400522b8cd12be435",
+      "line_ending": "LF",
+      "evidence": { "file": "frontend/src/api/client.ts", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "frontend/src/api/tasks.ts",
+      "language": "typescript",
+      "loc": 34,
+      "sha256": "7580712b1d353f520243a8fdc77e6cc562268a43db302a72c4e3a8fc92666449",
+      "line_ending": "LF",
+      "evidence": { "file": "frontend/src/api/tasks.ts", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "language": "typescript",
+      "loc": 9,
+      "sha256": "b14f4140b9945a20e6f6534599646e1594e03571e3ff55ba0063e4968ce6ba47",
+      "line_ending": "LF",
+      "evidence": { "file": "frontend/src/main.tsx", "line": 1 },
+      "confidence": "verified"
+    }
+  ],
+  "symbols": [
+    {
+      "kind": "class",
+      "name": "Base",
+      "file": "backend/app/database.py",
+      "line_start": 10,
+      "line_end": 11,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/database.py", "line": 10 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "get_db",
+      "file": "backend/app/database.py",
+      "line_start": 14,
+      "line_end": 19,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/database.py", "line": 14 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "legacy_noop",
+      "file": "backend/app/legacy_notes.py",
+      "line_start": 2,
+      "line_end": 3,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/legacy_notes.py", "line": 2 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "health_check",
+      "file": "backend/app/main.py",
+      "line_start": 18,
+      "line_end": 20,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/main.py", "line": 19 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "class",
+      "name": "User",
+      "file": "backend/app/models.py",
+      "line_start": 7,
+      "line_end": 12,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/models.py", "line": 7 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "class",
+      "name": "Task",
+      "file": "backend/app/models.py",
+      "line_start": 15,
+      "line_end": 24,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/models.py", "line": 15 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "class",
+      "name": "TaskCreate",
+      "file": "backend/app/routes/tasks.py",
+      "line_start": 11,
+      "line_end": 12,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 11 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "get_tasks",
+      "file": "backend/app/routes/tasks.py",
+      "line_start": 21,
+      "line_end": 28,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 22 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "create_task",
+      "file": "backend/app/routes/tasks.py",
+      "line_start": 31,
+      "line_end": 33,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 32 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "toggle_task",
+      "file": "backend/app/routes/tasks.py",
+      "line_start": 36,
+      "line_end": 41,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 37 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "get_task_stats",
+      "file": "backend/app/routes/tasks.py",
+      "line_start": 44,
+      "line_end": 46,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 45 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "dispatch_action",
+      "file": "backend/app/routes/tasks.py",
+      "line_start": 49,
+      "line_end": 54,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 50 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "list_user_tasks",
+      "file": "backend/app/services/task_service.py",
+      "line_start": 7,
+      "line_end": 8,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 7 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "create_task_record",
+      "file": "backend/app/services/task_service.py",
+      "line_start": 11,
+      "line_end": 16,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 11 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "toggle_task_done",
+      "file": "backend/app/services/task_service.py",
+      "line_start": 19,
+      "line_end": 26,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 19 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "count_tasks_raw",
+      "file": "backend/app/services/task_service.py",
+      "line_start": 29,
+      "line_end": 31,
+      "enclosing_symbol": null,
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 29 },
+      "confidence": "verified"
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "handler": "health_check",
+      "file": "backend/app/main.py",
+      "line": 18,
+      "router_prefix": null,
+      "dependencies": [],
+      "evidence": { "file": "backend/app/main.py", "line": 18 },
+      "confidence": "verified"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/",
+      "handler": "get_tasks",
+      "file": "backend/app/routes/tasks.py",
+      "line": 21,
+      "router_prefix": "/api/tasks",
+      "dependencies": ["get_db"],
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 21 },
+      "confidence": "verified"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/",
+      "handler": "create_task",
+      "file": "backend/app/routes/tasks.py",
+      "line": 31,
+      "router_prefix": "/api/tasks",
+      "dependencies": ["get_db"],
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 31 },
+      "confidence": "verified"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tasks/{task_id}/toggle",
+      "handler": "toggle_task",
+      "file": "backend/app/routes/tasks.py",
+      "line": 36,
+      "router_prefix": "/api/tasks",
+      "dependencies": ["get_db"],
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 36 },
+      "confidence": "verified"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/stats",
+      "handler": "get_task_stats",
+      "file": "backend/app/routes/tasks.py",
+      "line": 44,
+      "router_prefix": "/api/tasks",
+      "dependencies": ["get_db"],
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 44 },
+      "confidence": "verified"
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks/dispatch/{action_name}",
+      "handler": "dispatch_action",
+      "file": "backend/app/routes/tasks.py",
+      "line": 49,
+      "router_prefix": "/api/tasks",
+      "dependencies": ["get_db"],
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 49 },
+      "confidence": "verified"
+    }
+  ],
+  "api_calls": [
+    {
+      "method": "GET",
+      "url_pattern": "/api/tasks",
+      "file": "frontend/src/api/tasks.ts",
+      "line": 13,
+      "enclosing_symbol": "fetchTasks",
+      "client": "wrapper",
+      "evidence": { "file": "frontend/src/api/tasks.ts", "line": 13 },
+      "confidence": "inferred"
+    },
+    {
+      "method": "POST",
+      "url_pattern": "/api/tasks",
+      "file": "frontend/src/api/tasks.ts",
+      "line": 17,
+      "enclosing_symbol": "createTask",
+      "client": "wrapper",
+      "evidence": { "file": "frontend/src/api/tasks.ts", "line": 17 },
+      "confidence": "inferred"
+    },
+    {
+      "method": "PATCH",
+      "url_pattern": "/api/tasks/{param}/toggle",
+      "file": "frontend/src/api/tasks.ts",
+      "line": 25,
+      "enclosing_symbol": "toggleTask",
+      "client": "wrapper",
+      "evidence": { "file": "frontend/src/api/tasks.ts", "line": 25 },
+      "confidence": "inferred"
+    },
+    {
+      "method": "DELETE",
+      "url_pattern": "/api/tasks/{param}",
+      "file": "frontend/src/api/tasks.ts",
+      "line": 31,
+      "enclosing_symbol": "deleteTask",
+      "client": "fetch",
+      "evidence": { "file": "frontend/src/api/tasks.ts", "line": 31 },
+      "confidence": "inferred"
+    }
+  ],
+  "ui_events": [
+    {
+      "event": "onSubmit",
+      "handler": "handleCreateTask",
+      "element": "form",
+      "file": "frontend/src/App.tsx",
+      "line": 29,
+      "enclosing_symbol": "App",
+      "evidence": { "file": "frontend/src/App.tsx", "line": 29 },
+      "confidence": "inferred"
+    },
+    {
+      "event": "onChange",
+      "handler": "setTitle",
+      "element": "input",
+      "file": "frontend/src/App.tsx",
+      "line": 32,
+      "enclosing_symbol": "App",
+      "evidence": { "file": "frontend/src/App.tsx", "line": 32 },
+      "confidence": "inferred"
+    },
+    {
+      "event": "onClick",
+      "handler": "handleToggleTask",
+      "element": "button",
+      "file": "frontend/src/App.tsx",
+      "line": 40,
+      "enclosing_symbol": "App",
+      "evidence": { "file": "frontend/src/App.tsx", "line": 40 },
+      "confidence": "inferred"
+    }
+  ],
+  "db_models": [
+    {
+      "name": "User",
+      "table": "users",
+      "fields": [
+        { "name": "id", "type": "Integer", "primary_key": true, "nullable": false, "foreign_key": null },
+        { "name": "email", "type": "String", "primary_key": false, "nullable": false, "foreign_key": null }
+      ],
+      "relations": [
+        { "name": "tasks", "target": "Task", "kind": "relationship" }
+      ],
+      "file": "backend/app/models.py",
+      "line": 7,
+      "evidence": { "file": "backend/app/models.py", "line": 7 },
+      "confidence": "verified"
+    },
+    {
+      "name": "Task",
+      "table": "tasks",
+      "fields": [
+        { "name": "id", "type": "Integer", "primary_key": true, "nullable": false, "foreign_key": null },
+        { "name": "title", "type": "String", "primary_key": false, "nullable": false, "foreign_key": null },
+        { "name": "done", "type": "Boolean", "primary_key": false, "nullable": false, "foreign_key": null },
+        { "name": "owner_id", "type": "Integer", "primary_key": false, "nullable": true, "foreign_key": "users.id" }
+      ],
+      "relations": [
+        { "name": "owner", "target": "User", "kind": "relationship" }
+      ],
+      "file": "backend/app/models.py",
+      "line": 15,
+      "evidence": { "file": "backend/app/models.py", "line": 15 },
+      "confidence": "verified"
+    }
+  ],
+  "db_operations": [
+    {
+      "operation": "query",
+      "model": "Task",
+      "file": "backend/app/services/task_service.py",
+      "line": 8,
+      "enclosing_symbol": "list_user_tasks",
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 8 },
+      "confidence": "verified"
+    },
+    {
+      "operation": "insert",
+      "model": "Task",
+      "file": "backend/app/services/task_service.py",
+      "line": 13,
+      "enclosing_symbol": "create_task_record",
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 13 },
+      "confidence": "verified"
+    },
+    {
+      "operation": "commit",
+      "model": null,
+      "file": "backend/app/services/task_service.py",
+      "line": 14,
+      "enclosing_symbol": "create_task_record",
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 14 },
+      "confidence": "verified"
+    },
+    {
+      "operation": "query",
+      "model": "Task",
+      "file": "backend/app/services/task_service.py",
+      "line": 20,
+      "enclosing_symbol": "toggle_task_done",
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 20 },
+      "confidence": "verified"
+    },
+    {
+      "operation": "commit",
+      "model": null,
+      "file": "backend/app/services/task_service.py",
+      "line": 24,
+      "enclosing_symbol": "toggle_task_done",
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 24 },
+      "confidence": "verified"
+    },
+    {
+      "operation": "execute",
+      "model": null,
+      "file": "backend/app/services/task_service.py",
+      "line": 30,
+      "enclosing_symbol": "count_tasks_raw",
+      "evidence": { "file": "backend/app/services/task_service.py", "line": 30 },
+      "confidence": "verified"
+    }
+  ],
+  "external_services": [],
+  "flows": [
+    {
+      "id": "create_task",
+      "name": "Create Task",
+      "trigger": {
+        "kind": "ui_event",
+        "label": "onSubmit={handleCreateTask}",
+        "file": "frontend/src/App.tsx",
+        "line": 29,
+        "evidence": { "file": "frontend/src/App.tsx", "line": 29 },
+        "confidence": "inferred"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "ui_event",
+          "summary": "Form submit calls handleCreateTask",
+          "target": "handleCreateTask",
+          "file": "frontend/src/App.tsx",
+          "line": 29,
+          "evidence": { "file": "frontend/src/App.tsx", "line": 29 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 2,
+          "kind": "api_call",
+          "summary": "createTask sends POST /api/tasks via request wrapper",
+          "target": "POST /api/tasks",
+          "file": "frontend/src/api/tasks.ts",
+          "line": 17,
+          "evidence": { "file": "frontend/src/api/tasks.ts", "line": 17 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 3,
+          "kind": "route",
+          "summary": "Matches FastAPI route POST /api/tasks/",
+          "target": "POST /api/tasks/",
+          "file": "backend/app/routes/tasks.py",
+          "line": 31,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 31 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 4,
+          "kind": "handler",
+          "summary": "Route handler create_task receives payload and db session",
+          "target": "create_task",
+          "file": "backend/app/routes/tasks.py",
+          "line": 32,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 32 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 5,
+          "kind": "internal_call",
+          "summary": "Calls task_service.create_task_record",
+          "target": "create_task_record",
+          "file": "backend/app/routes/tasks.py",
+          "line": 33,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 33 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 6,
+          "kind": "db_operation",
+          "summary": "Inserts Task row via db.add(task) and db.commit()",
+          "target": "Task",
+          "file": "backend/app/services/task_service.py",
+          "line": 13,
+          "evidence": { "file": "backend/app/services/task_service.py", "line": 13 },
+          "confidence": "verified"
+        }
+      ],
+      "unresolved_notes": [],
+      "evidence": { "file": "frontend/src/App.tsx", "line": 29 },
+      "confidence": "inferred"
+    }
+  ],
+  "unresolved": [
+    {
+      "what": "getattr(task_service, action_name, None)",
+      "where": "dispatch_action",
+      "why": "Dynamic attribute lookup cannot be statically resolved to a concrete handler",
+      "file": "backend/app/routes/tasks.py",
+      "line": 51,
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 51 },
+      "confidence": "uncertain"
+    },
+    {
+      "what": "DELETE /api/tasks/${id}",
+      "where": "deleteTask",
+      "why": "No matching backend route found for DELETE /api/tasks/{param}",
+      "file": "frontend/src/api/tasks.ts",
+      "line": 31,
+      "evidence": { "file": "frontend/src/api/tasks.ts", "line": 31 },
+      "confidence": "uncertain"
+    }
+  ]
+}

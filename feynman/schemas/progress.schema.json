@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://feynman-skill.local/schemas/progress.schema.json",
+  "title": "FeynmanProgress",
+  "description": "Per-topic learner knowledge, misconceptions, and session history stored in .feynman/progress.json.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "updated_at",
+    "topics",
+    "sessions",
+    "practice_history"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "project_map_generated_at": {
+      "type": ["string", "null"]
+    },
+    "git_commit": {
+      "type": ["string", "null"]
+    },
+    "topics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["level", "last_assessed", "evidence", "misconceptions", "hints_needed"],
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "last_assessed": {
+            "type": ["string", "null"],
+            "format": "date-time"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["timestamp", "question_summary", "user_answer_summary", "assessed_level"],
+              "additionalProperties": false,
+              "properties": {
+                "timestamp": { "type": "string", "format": "date-time" },
+                "question_summary": { "type": "string", "minLength": 1 },
+                "user_answer_summary": { "type": "string", "minLength": 1 },
+                "assessed_level": { "type": "integer", "minimum": 0, "maximum": 4 },
+                "citations": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/citation" }
+                }
+              }
+            }
+          },
+          "misconceptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "description", "status", "first_seen"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "description": { "type": "string", "minLength": 1 },
+                "status": {
+                  "type": "string",
+                  "enum": ["active", "resolved"]
+                },
+                "first_seen": { "type": "string", "format": "date-time" },
+                "resolved_at": { "type": ["string", "null"], "format": "date-time" },
+                "related_citations": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/citation" }
+                }
+              }
+            }
+          },
+          "hints_needed": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "started_at", "mode", "topics_covered", "flows_covered"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "started_at": { "type": "string", "format": "date-time" },
+          "ended_at": { "type": ["string", "null"], "format": "date-time" },
+          "mode": {
+            "type": "string",
+            "enum": ["discover", "baseline", "teach", "practice", "defend"]
+          },
+          "topics_covered": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "flows_covered": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "notes": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "practice_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timestamp", "kind", "topic", "passed", "hints_used"],
+        "additionalProperties": false,
+        "properties": {
+          "timestamp": { "type": "string", "format": "date-time" },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "predict_output",
+              "trace_request",
+              "find_bug",
+              "impact_analysis",
+              "explain_decision"
+            ]
+          },
+          "topic": { "type": "string", "minLength": 1 },
+          "passed": { "type": "boolean" },
+          "hints_used": { "type": "integer", "minimum": 0 },
+          "citations": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/citation" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "required": ["file", "line"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\\\]+$"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

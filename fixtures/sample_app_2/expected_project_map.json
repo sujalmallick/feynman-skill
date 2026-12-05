@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0.0",
+  "scanner_version": "0.1.0",
+  "mode": "script",
+  "generated_at": "2026-12-05T16:30:00Z",
+  "git_commit": null,
+  "stack": {
+    "languages": [
+      {
+        "name": "python",
+        "version": null,
+        "files_count": 4,
+        "evidence": { "file": "app/db.py", "line": 1 },
+        "confidence": "verified"
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "fastapi",
+        "version": "0.115.0",
+        "role": "backend",
+        "evidence": { "file": "requirements.txt", "line": 1 },
+        "confidence": "verified"
+      },
+      {
+        "name": "sqlalchemy",
+        "version": "2.0.35",
+        "role": "orm",
+        "evidence": { "file": "requirements.txt", "line": 2 },
+        "confidence": "verified"
+      }
+    ],
+    "package_managers": [
+      {
+        "name": "pip",
+        "manifest_file": "requirements.txt",
+        "evidence": { "file": "requirements.txt", "line": 1 },
+        "confidence": "verified"
+      }
+    ]
+  },
+  "entrypoints": [
+    {
+      "kind": "backend",
+      "path": "app/main.py",
+      "symbol": "app",
+      "evidence": { "file": "app/main.py", "line": 7 },
+      "confidence": "verified"
+    }
+  ],
+  "files": [
+    {
+      "path": "app/db.py",
+      "language": "python",
+      "loc": 17,
+      "sha256": "5d450a1f1326dab1fe0fc9c803565e141b15c6d369d357942fec35f2612d4a4b",
+      "line_ending": "LF",
+      "evidence": { "file": "app/db.py", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "app/main.py",
+      "language": "python",
+      "loc": 20,
+      "sha256": "918126bdd866277bbaffad66cdbe37558cfd4b3ecfe07fdc42d2c95b8aea9ee0",
+      "line_ending": "LF",
+      "evidence": { "file": "app/main.py", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "app/models.py",
+      "language": "python",
+      "loc": 11,
+      "sha256": "5be952d5736a5c82ea250f6b6ce25c122d7417502ece68308298a862df17e58d",
+      "line_ending": "LF",
+      "evidence": { "file": "app/models.py", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "app/routers/items.py",
+      "language": "python",
+      "loc": 28,
+      "sha256": "14bd93caaf2f83067bd0312bafaef76576ebf5b5a3a3b877d5c748e56ea4ecbc",
+      "line_ending": "LF",
+      "evidence": { "file": "app/routers/items.py", "line": 1 },
+      "confidence": "verified"
+    },
+    {
+      "path": "requirements.txt",
+      "language": "text",
+      "loc": 2,
+      "sha256": "ef37a099142d3abf3acc333423ff934d154ae720b8b3604dbc294b9ea61cfcea",
+      "line_ending": "LF",
+      "evidence": { "file": "requirements.txt", "line": 1 },
+      "confidence": "verified"
+    }
+  ],
+  "symbols": [
+    {
+      "kind": "class",
+      "name": "Base",
+      "file": "app/db.py",
+      "line_start": 8,
+      "line_end": 9,
+      "enclosing_symbol": null,
+      "evidence": { "file": "app/db.py", "line": 8 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "get_db",
+      "file": "app/db.py",
+      "line_start": 12,
+      "line_end": 17,
+      "enclosing_symbol": null,
+      "evidence": { "file": "app/db.py", "line": 12 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "async_function",
+      "name": "get_status",
+      "file": "app/main.py",
+      "line_start": 13,
+      "line_end": 15,
+      "enclosing_symbol": null,
+      "evidence": { "file": "app/main.py", "line": 14 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "async_function",
+      "name": "post_echo",
+      "file": "app/main.py",
+      "line_start": 18,
+      "line_end": 20,
+      "enclosing_symbol": null,
+      "evidence": { "file": "app/main.py", "line": 19 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "class",
+      "name": "Item",
+      "file": "app/models.py",
+      "line_start": 7,
+      "line_end": 11,
+      "enclosing_symbol": null,
+      "evidence": { "file": "app/models.py", "line": 7 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "function",
+      "name": "log_call",
+      "file": "app/routers/items.py",
+      "line_start": 12,
+      "line_end": 17,
+      "enclosing_symbol": null,
+      "evidence": { "file": "app/routers/items.py", "line": 12 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "async_function",
+      "name": "list_items",
+      "file": "app/routers/items.py",
+      "line_start": 19,
+      "line_end": 22,
+      "enclosing_symbol": null,
+      "evidence": { "file": "app/routers/items.py", "line": 21 },
+      "confidence": "verified"
+    },
+    {
+      "kind": "async_function",
+      "name": "batch_items",
+      "file": "app/routers/items.py",
+      "line_start": 25,
+      "line_end": 28,
+      "enclosing_symbol": null,
+      "evidence": { "file": "app/routers/items.py", "line": 26 },
+      "confidence": "verified"
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/status",
+      "handler": "get_status",
+      "file": "app/main.py",
+      "line": 13,
+      "router_prefix": null,
+      "dependencies": [],
+      "evidence": { "file": "app/main.py", "line": 13 },
+      "confidence": "verified"
+    },
+    {
+      "method": "POST",
+      "path": "/echo",
+      "handler": "post_echo",
+      "file": "app/main.py",
+      "line": 18,
+      "router_prefix": null,
+      "dependencies": [],
+      "evidence": { "file": "app/main.py", "line": 18 },
+      "confidence": "verified"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/items/",
+      "handler": "list_items",
+      "file": "app/routers/items.py",
+      "line": 19,
+      "router_prefix": "/api/v2/items",
+      "dependencies": ["get_db"],
+      "evidence": { "file": "app/routers/items.py", "line": 19 },
+      "confidence": "inferred"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/items/batch",
+      "handler": "batch_items",
+      "file": "app/routers/items.py",
+      "line": 25,
+      "router_prefix": "/api/v2/items",
+      "dependencies": ["get_db"],
+      "evidence": { "file": "app/routers/items.py", "line": 25 },
+      "confidence": "inferred"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/items/batch",
+      "handler": "batch_items",
+      "file": "app/routers/items.py",
+      "line": 25,
+      "router_prefix": "/api/v2/items",
+      "dependencies": ["get_db"],
+      "evidence": { "file": "app/routers/items.py", "line": 25 },
+      "confidence": "inferred"
+    }
+  ],
+  "api_calls": [],
+  "ui_events": [],
+  "db_models": [
+    {
+      "name": "Item",
+      "table": "items",
+      "fields": [
+        { "name": "id", "type": "Integer", "primary_key": true, "nullable": false, "foreign_key": null },
+        { "name": "name", "type": "String", "primary_key": false, "nullable": false, "foreign_key": null }
+      ],
+      "relations": [],
+      "file": "app/models.py",
+      "line": 7,
+      "evidence": { "file": "app/models.py", "line": 7 },
+      "confidence": "verified"
+    }
+  ],
+  "db_operations": [
+    {
+      "operation": "select",
+      "model": "Item",
+      "file": "app/routers/items.py",
+      "line": 22,
+      "enclosing_symbol": "list_items",
+      "evidence": { "file": "app/routers/items.py", "line": 22 },
+      "confidence": "verified"
+    },
+    {
+      "operation": "execute",
+      "model": "Item",
+      "file": "app/routers/items.py",
+      "line": 27,
+      "enclosing_symbol": "batch_items",
+      "evidence": { "file": "app/routers/items.py", "line": 27 },
+      "confidence": "verified"
+    }
+  ],
+  "external_services": [],
+  "flows": [],
+  "unresolved": []
+}
