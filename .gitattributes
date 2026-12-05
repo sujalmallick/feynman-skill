@@ -1,0 +1,3 @@
+* text=auto eol=lf
+fixtures/sample_app/backend/app/services/task_service.py text eol=crlf
+fixtures/sample_app/backend/app/legacy_notes.py binary
