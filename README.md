@@ -1,15 +1,8 @@
 <div align="center">
 
-```
- ███████╗███████╗██╗   ██╗███╗   ██╗███╗   ███╗ █████╗ ███╗   ██╗
- ██╔════╝██╔════╝╚██╗ ██╔╝████╗  ██║████╗ ████║██╔══██╗████╗  ██║
- █████╗  █████╗   ╚████╔╝ ██╔██╗ ██║██╔████╔██║███████║██╔██╗ ██║
- ╔═══╝   ██╔══╝    ╚██╔╝  ██║╚██╗██║██║╚██╔╝██║██╔══██║██║╚██╗██║
- ██║     ███████╗   ██║   ██║ ╚████║██║ ╚═╝ ██║██║  ██║██║ ╚████║
- ╚═╝     ╚══════╝   ╚═╝   ╚═╝  ╚═══╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝
-```
+<img src="docs/feynman-logo.svg" alt="FEYNMAN SKILL" width="560" />
 
-**Evidence-Backed Codebase Tutor — Static Scanner & Citation Verifier**
+<br/>
 
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 ![Stdlib Only](https://img.shields.io/badge/core-stdlib%20only-brightgreen.svg)
@@ -45,15 +38,47 @@ FEYNMAN is a portable **Agent Skill** (`feynman/`) that scans a React (Vite) + F
 
 ---
 
+## Tiered Support & Supported Adapters
+
+| Tier | What FEYNMAN Extracts | Languages / Manifests |
+| :--- | :--- | :--- |
+| **Tier 1 (Universal)** | Language by extension, LOC, `sha256`, manifest & dependency detection (`package.json`, `requirements.txt`, `pyproject.toml`, `pom.xml`, `build.gradle(.kts)`, `go.mod`, `Cargo.toml`, `composer.json`, `Gemfile`, `*.csproj`, `pubspec.yaml`), `inferred` entrypoint heuristics (`main.*`, `Dockerfile`, CI workflows) | Any repository |
+| **Tier 2 (Partial)** | Generic Tree-sitter symbols (planned, not implemented) | *(planned, not implemented)* |
+| **Tier 3 (Full Adapter)** | Symbols, routes/API calls/UI events, DB models & operations, confidence-tagged evidence | `fastapi_sqlalchemy` (Python), `react_vite` (JS/TS) |
+
+### Supported Adapters (Benchmark-Verified)
+* `fastapi_sqlalchemy` — FastAPI routes (`@app.*`, `@router.*`, `api_route`, cross-file `include_router`), SQLAlchemy 1.x/2.0 models, and session DB operations (`precision=1.000, recall=1.000` on `sample_app` and `sample_app_2`).
+* `react_vite` — React + Vite JS/TS `fetch`, `axios`, `axios.create`, wrapper functions, JSX `ui_events`, and literal `tsconfig.json` `paths` (`precision=1.000, recall=1.000` on `sample_app` and `sample_app_3`).
+
+For languages without an adapter (e.g., Go, Java, Rust), the scanner completes Tier 1 inventory cleanly and records them in `support.languages.<lang>.not_analyzed` and `unsupported_languages` without inventing routes or models.
+
 ## Known Limitations
 
-* **In progress (not yet implemented)**: Flow tracer (`flows[]` generation in Stage 3b), `SKILL.md` / `references/*.md` / `progress.py` (Stage 4), and evaluation harness (Stage 5).
+* **In progress (not yet implemented)**: `SKILL.md` / `references/*.md` / `progress.py` (Stage 4), and evaluation harness (Stage 5).
+* **Lifecycle triggers**: React `useEffect` and `useMutation` lifecycle triggers are discovered by `trace_flows.py` re-parsing files on disk and are not stored in `project_map.json`.
 * **Python `include_router` & dynamic dispatch**: Dynamic router lists, factory-created routers, and `getattr(...)` dispatch land in `unresolved` rather than being guessed.
 * **JS/TS extraction**:
   * Dynamic URL expressions (e.g. `fetch(url)` where `url` is a variable) and non-relative imports not declared in `tsconfig.json` `paths` land in `unresolved`.
   * `axios({ method, url })` single-object config calls without a literal URL/method pattern hit the `axios` coverage safety net (`unresolved`).
   * Wrapper detection requires the URL parameter to be passed directly to `fetch(...)` or `axios(...)` inside a named function or `const`/`let`/`var` arrow function.
-* **Stack scope**: Tested on React (Vite) + FastAPI + SQLAlchemy only.
+
+---
+
+## Installation Across Agents
+
+Install the `feynman/` skill directory into any supported agent with `install.py` (uses symlinks with copy fallback):
+
+```bash
+python3 feynman/scripts/install.py --agent all --scope project
+```
+
+| Agent | Project Path | User Path | Install Tested | Behavior Verified | Official Docs |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Antigravity** | `.agents/skills/feynman` | `~/.gemini/antigravity/skills/feynman` | Yes (`test_install.py`) | Not yet (Stage 5) | [Antigravity Skills](https://antigravity.google/docs) |
+| **Claude Code** | `.claude/skills/feynman` | `~/.claude/skills/feynman` | Yes (`test_install.py`) | Not yet (Stage 5) | [Claude Code Skills](https://code.claude.com/docs/en/skills) |
+| **Cursor** | `.cursor/skills/feynman` | `~/.cursor/skills/feynman` | Yes (`test_install.py`) | Not yet (Stage 5) | [Cursor Skills](https://cursor.com/docs/context/skills) |
+| **Codex CLI** | `.codex/skills/feynman` | `~/.codex/skills/feynman` | Yes (`test_install.py`) | Not yet (Stage 5) | [Codex Skills](https://developers.openai.com/codex/skills/) |
+| **Gemini CLI** | `.gemini/skills/feynman` | `~/.gemini/skills/feynman` | Yes (`test_install.py`) | Not yet (Stage 5) | [Gemini CLI Skills](https://geminicli.com/docs/cli/skills/) |
 
 ---
 

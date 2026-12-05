@@ -31,7 +31,7 @@
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "required": ["level", "last_assessed", "evidence", "misconceptions", "hints_needed"],
+        "required": ["level", "last_assessed", "next_review", "evidence", "misconceptions", "hints_needed"],
         "additionalProperties": false,
         "properties": {
           "level": {
@@ -40,6 +40,10 @@
             "maximum": 4
           },
           "last_assessed": {
+            "type": ["string", "null"],
+            "format": "date-time"
+          },
+          "next_review": {
             "type": ["string", "null"],
             "format": "date-time"
           },

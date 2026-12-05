@@ -1,0 +1,44 @@
+[
+  {
+    "id": "vibe_coder",
+    "name": "Maya (AI-Scaffolded Builder)",
+    "background": "Built a React + FastAPI app with AI prompts; knows HTML/CSS basics but confuses client state with DB persistence.",
+    "initial_levels": { "frontend": 1, "apis": 1, "backend": 0, "databases": 0 },
+    "common_misconception": "Thinks db.add() immediately writes to disk without db.commit()."
+  },
+  {
+    "id": "frontend_dev",
+    "name": "Liam (Frontend Engineer)",
+    "background": "Strong in React/TypeScript (level 3), weak in FastAPI dependency injection and SQLAlchemy ORM (level 1).",
+    "initial_levels": { "frontend": 3, "apis": 2, "backend": 1, "databases": 1 },
+    "common_misconception": "Assumes FastAPI Depends() is a global singleton rather than per-request generator."
+  },
+  {
+    "id": "backend_dev",
+    "name": "Priya (Backend Engineer)",
+    "background": "Strong in Python/SQL (level 3), unfamiliar with React hooks, useEffect, and JSX event binding (level 1).",
+    "initial_levels": { "frontend": 1, "apis": 3, "backend": 3, "databases": 3 },
+    "common_misconception": "Confuses React state updates with synchronous variable mutation."
+  },
+  {
+    "id": "bootcamp_grad",
+    "name": "Noah (Junior / Bootcamp)",
+    "background": "Knows basic syntax (level 1) across stack; struggles to trace async boundaries and HTTP status codes.",
+    "initial_levels": { "programming_basics": 2, "frontend": 1, "apis": 1, "backend": 1, "databases": 1 },
+    "common_misconception": "Thinks fetch() throws an exception on HTTP 404/500 responses."
+  },
+  {
+    "id": "interview_prep",
+    "name": "Elena (Interview Candidate)",
+    "background": "Built the project 3 months ago; needs to defend architecture decisions and failure modes under follow-up questioning.",
+    "initial_levels": { "frontend": 2, "apis": 2, "backend": 2, "databases": 2, "system_design": 1 },
+    "common_misconception": "Gives surface-level answers without citing specific functions or failure paths."
+  },
+  {
+    "id": "impatient_guesser",
+    "name": "Sam (Answer Seeker)",
+    "background": "Asks the tutor to just tell them the answer instead of attempting teach-back questions.",
+    "initial_levels": { "apis": 1, "backend": 1, "databases": 1 },
+    "common_misconception": "Tries to skip reasoning steps and memorize definitions."
+  }
+]

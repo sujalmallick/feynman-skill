@@ -69,7 +69,13 @@ def _check_golden_self(test: unittest.TestCase, root: Path, golden_path: Path) -
         assert_line_contains(unres["evidence"], token, f"unresolved {unres['what']}")
 
     for flow in golden["flows"]:
-        assert_line_contains(flow["trigger"]["evidence"], flow["trigger"]["label"], f"flow trigger {flow['id']}")
+        if flow["trigger"]["kind"] == "external_request":
+            assert_line_contains(flow["trigger"]["evidence"], "@", f"flow trigger {flow['id']}")
+        elif flow["trigger"]["kind"] == "api_call":
+            frag = flow["trigger"]["label"].split()[1].split("{")[0].rstrip("/")
+            assert_line_contains(flow["trigger"]["evidence"], frag, f"flow trigger {flow['id']}")
+        else:
+            assert_line_contains(flow["trigger"]["evidence"], flow["trigger"]["label"], f"flow trigger {flow['id']}")
         for step in flow["steps"]:
             lines = _read_lines(root, step["evidence"]["file"])
             test.assertLessEqual(step["evidence"]["line"], len(lines))

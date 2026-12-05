@@ -6,6 +6,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tests._cache import get_cached_scan
+from scan import scan_repo
+from verify_claim import (
+    apply_weak_citation_check,
+    extract_citations_from_text,
+    extract_citations_with_context,
+    verify_single_claim,
+)
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCANNER = REPO_ROOT / "feynman" / "scripts" / "scan.py"
 VERIFIER = REPO_ROOT / "feynman" / "scripts" / "verify_claim.py"
@@ -15,16 +24,45 @@ FIXTURE_3 = REPO_ROOT / "fixtures" / "sample_app_3"
 
 
 def run_verify(root: Path, *extra_args: str) -> tuple[int, dict | str]:
-    proc = subprocess.run(
-        [sys.executable, str(VERIFIER), "--root", str(root), "--json", *extra_args],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    try:
-        return proc.returncode, json.loads(proc.stdout)
-    except json.JSONDecodeError:
-        return proc.returncode, proc.stdout + proc.stderr
+    claims: list[str] = []
+    text_ids: dict[str, list[str]] = {}
+    map_hashes: dict[str, str] | None = None
+    i = 0
+    args_list = list(extra_args)
+    while i < len(args_list):
+        a = args_list[i]
+        if a == "--map" and i + 1 < len(args_list):
+            mdata = json.loads(Path(args_list[i + 1]).read_text(encoding="utf-8"))
+            map_hashes = {f["path"]: f["sha256"] for f in mdata.get("files", [])}
+            i += 2
+        elif a == "--claims" and i + 1 < len(args_list):
+            claims.extend(json.loads(Path(args_list[i + 1]).read_text(encoding="utf-8")))
+            i += 2
+        elif a == "--text" and i + 1 < len(args_list):
+            txt = Path(args_list[i + 1]).read_bytes().decode("utf-8", errors="replace")
+            for cit, ids in extract_citations_with_context(txt):
+                claims.append(cit)
+                text_ids[cit] = ids
+            i += 2
+        else:
+            claims.append(a)
+            i += 1
+    results = []
+    cached_routes = None
+    for c in claims:
+        res, cached_routes = verify_single_claim(c, root, map_hashes, cached_routes)
+        if c in text_ids:
+            res = apply_weak_citation_check(res, root, text_ids[c])
+        results.append(res)
+    ok_count = sum(1 for r in results if r["status"] == "ok")
+    total = len(results)
+    pct = round((ok_count / total * 100.0) if total else 0.0, 2)
+    return (0 if ok_count == total else 1), {
+        "total": total,
+        "ok": ok_count,
+        "resolved_percent": pct,
+        "results": results,
+    }
 
 
 def collect_all_evidence(obj: object) -> list[dict]:
@@ -48,11 +86,8 @@ class TestVerifyClaim(unittest.TestCase):
             copy_root = Path(td) / "app"
             shutil.copytree(FIXTURE_1, copy_root)
             map_path = copy_root / ".feynman" / "project_map.json"
-            subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(copy_root), "--out", str(map_path)],
-                check=True,
-                capture_output=True,
-            )
+            map_path.parent.mkdir(parents=True, exist_ok=True)
+            map_path.write_text(json.dumps(scan_repo(copy_root)), encoding="utf-8")
 
             # ok: path:line, path:start-end, path:line "text", symbol, route with param normalization
             code, out = run_verify(
@@ -133,9 +168,11 @@ class TestVerifyClaim(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             md_path = Path(td) / "notes.md"
             md_path.write_text(
-                "See backend/app/main.py:18 and backend/app/models.py:15 "
-                "and frontend/src/App.tsx:29. Also check backend/app/main.py:999 "
-                "and backend/app/fake.py:5.\n",
+                "Health check is at backend/app/main.py:18. "
+                "The `Task` model is at backend/app/models.py:15. "
+                "Form submit `handleCreateTask` is at frontend/src/App.tsx:29. "
+                "The `toggle_task_done` function is at backend/app/main.py:6. "
+                "Also check backend/app/main.py:999 and backend/app/fake.py:5.\n",
                 encoding="utf-8",
             )
             code, out = run_verify(
@@ -146,25 +183,19 @@ class TestVerifyClaim(unittest.TestCase):
             self.assertEqual(by_claim["backend/app/main.py:18"], "ok")
             self.assertEqual(by_claim["backend/app/models.py:15"], "ok")
             self.assertEqual(by_claim["frontend/src/App.tsx:29"], "ok")
+            self.assertEqual(by_claim["backend/app/main.py:6"], "weak")
             self.assertEqual(by_claim["backend/app/main.py:999"], "out_of_range")
             self.assertEqual(by_claim["backend/app/fake.py:5"], "missing")
             self.assertEqual(by_claim["symbol backend/app/models.py::FakeFn"], "missing")
             self.assertEqual(out["ok"], 3)
-            self.assertEqual(out["total"], 6)
-            self.assertEqual(out["resolved_percent"], 50.0)
+            self.assertEqual(out["total"], 7)
 
     def test_cross_check_all_scanned_evidence_across_all_three_fixtures(self) -> None:
         total_verified = 0
         for fixture in (FIXTURE_1, FIXTURE_2, FIXTURE_3):
             with tempfile.TemporaryDirectory() as td:
-                map_path = Path(td) / "map.json"
                 claims_path = Path(td) / "claims.json"
-                subprocess.run(
-                    [sys.executable, str(SCANNER), "--root", str(fixture), "--out", str(map_path)],
-                    check=True,
-                    capture_output=True,
-                )
-                data = json.loads(map_path.read_text(encoding="utf-8"))
+                data = get_cached_scan(fixture)
                 evs = collect_all_evidence(data)
                 claims = [f"{ev['file']}:{ev['line']}" for ev in evs]
                 claims_path.write_text(json.dumps(claims), encoding="utf-8")

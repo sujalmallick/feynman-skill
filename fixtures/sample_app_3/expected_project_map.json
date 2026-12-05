@@ -4,6 +4,30 @@
   "mode": "script",
   "generated_at": "2026-12-05T16:40:00Z",
   "git_commit": null,
+  "support": {
+    "coverage": {
+      "total_code_loc": 81,
+      "by_tier": { "tier_1": 0.0, "tier_2": 0.0, "tier_3": 1.0 },
+      "by_language": { "javascript": 0.7778, "python": 0.2222 }
+    },
+    "languages": {
+      "javascript": {
+        "files": 4,
+        "loc": 63,
+        "tier": 3,
+        "adapters_used": ["react_vite"],
+        "not_analyzed": []
+      },
+      "python": {
+        "files": 1,
+        "loc": 18,
+        "tier": 3,
+        "adapters_used": ["fastapi_sqlalchemy"],
+        "not_analyzed": []
+      }
+    }
+  },
+  "unsupported_languages": [],
   "stack": {
     "languages": [
       {
@@ -241,7 +265,260 @@
   "db_models": [],
   "db_operations": [],
   "external_services": [],
-  "flows": [],
+  "flows": [
+    {
+      "id": "lifecycle:src/components/TaskBoard.jsx:9",
+      "name": "useEffect in TaskBoard",
+      "trigger": {
+        "kind": "lifecycle",
+        "label": "useEffect",
+        "file": "src/components/TaskBoard.jsx",
+        "line": 9,
+        "evidence": { "file": "src/components/TaskBoard.jsx", "line": 9 },
+        "confidence": "inferred"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "lifecycle",
+          "name": "useEffect",
+          "summary": "React useEffect mount hook",
+          "target": "getTasks",
+          "file": "src/components/TaskBoard.jsx",
+          "line": 9,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "src/components/TaskBoard.jsx", "line": 9 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 2,
+          "kind": "internal_call",
+          "name": "getTasks",
+          "summary": "Calls getTasks",
+          "target": "getTasks",
+          "file": "src/api/tasks.js",
+          "line": 3,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "src/api/tasks.js", "line": 3 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 3,
+          "kind": "api_call",
+          "name": "GET /tasks",
+          "summary": "axios GET /tasks (baseURL /api)",
+          "target": "GET /api/tasks",
+          "file": "src/api/tasks.js",
+          "line": 3,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "src/api/tasks.js", "line": 3 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 4,
+          "kind": "route",
+          "name": "GET /api/tasks",
+          "summary": "Matches FastAPI route GET /api/tasks",
+          "target": "list_tasks",
+          "file": "backend/main.py",
+          "line": 6,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/main.py", "line": 6 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 5,
+          "kind": "handler",
+          "name": "list_tasks",
+          "summary": "Handler list_tasks",
+          "target": "list_tasks",
+          "file": "backend/main.py",
+          "line": 7,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/main.py", "line": 7 },
+          "confidence": "verified"
+        }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "src/components/TaskBoard.jsx", "line": 9 },
+      "confidence": "inferred"
+    },
+    {
+      "id": "ui_event:src/components/TaskBoard.jsx:17:onClick",
+      "name": "onClick -> removeTask",
+      "trigger": {
+        "kind": "ui_event",
+        "label": "onClick",
+        "file": "src/components/TaskBoard.jsx",
+        "line": 17,
+        "evidence": { "file": "src/components/TaskBoard.jsx", "line": 17 },
+        "confidence": "inferred"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "ui_event",
+          "name": "onClick",
+          "summary": "button onClick invokes removeTask",
+          "target": "removeTask",
+          "file": "src/components/TaskBoard.jsx",
+          "line": 17,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "src/components/TaskBoard.jsx", "line": 17 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 2,
+          "kind": "internal_call",
+          "name": "removeTask",
+          "summary": "Calls removeTask",
+          "target": "removeTask",
+          "file": "src/api/tasks.js",
+          "line": 11,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "src/api/tasks.js", "line": 11 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 3,
+          "kind": "api_call",
+          "name": "DELETE /tasks/{param}",
+          "summary": "axios DELETE /tasks/{param} (baseURL /api)",
+          "target": "DELETE /api/tasks/{param}",
+          "file": "src/api/tasks.js",
+          "line": 11,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "src/api/tasks.js", "line": 11 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 4,
+          "kind": "route",
+          "name": "DELETE /api/tasks/{task_id}",
+          "summary": "Matches FastAPI route DELETE /api/tasks/{task_id}",
+          "target": "delete_task",
+          "file": "backend/main.py",
+          "line": 16,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/main.py", "line": 16 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 5,
+          "kind": "handler",
+          "name": "delete_task",
+          "summary": "Handler delete_task",
+          "target": "delete_task",
+          "file": "backend/main.py",
+          "line": 17,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/main.py", "line": 17 },
+          "confidence": "verified"
+        }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "src/components/TaskBoard.jsx", "line": 17 },
+      "confidence": "inferred"
+    },
+    {
+      "id": "lifecycle:src/hooks/useTasks.js:10",
+      "name": "useMutation in useTasks",
+      "trigger": {
+        "kind": "lifecycle",
+        "label": "useMutation",
+        "file": "src/hooks/useTasks.js",
+        "line": 10,
+        "evidence": { "file": "src/hooks/useTasks.js", "line": 10 },
+        "confidence": "inferred"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "lifecycle",
+          "name": "useMutation",
+          "summary": "React Query useMutation",
+          "target": "addTask",
+          "file": "src/hooks/useTasks.js",
+          "line": 10,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "src/hooks/useTasks.js", "line": 10 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 2,
+          "kind": "internal_call",
+          "name": "addTask",
+          "summary": "Calls addTask",
+          "target": "addTask",
+          "file": "src/api/tasks.js",
+          "line": 5,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "src/api/tasks.js", "line": 5 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 3,
+          "kind": "api_call",
+          "name": "POST /api/tasks",
+          "summary": "wrapper POST /api/tasks",
+          "target": "POST /api/tasks",
+          "file": "src/api/tasks.js",
+          "line": 6,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "src/api/tasks.js", "line": 6 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 4,
+          "kind": "route",
+          "name": "POST /api/tasks",
+          "summary": "FastAPI route POST /api/tasks",
+          "target": "create_task",
+          "file": "backend/main.py",
+          "line": 11,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/main.py", "line": 11 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 5,
+          "kind": "handler",
+          "name": "create_task",
+          "summary": "Handler create_task",
+          "target": "create_task",
+          "file": "backend/main.py",
+          "line": 12,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/main.py", "line": 12 },
+          "confidence": "verified"
+        }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "src/hooks/useTasks.js", "line": 10 },
+      "confidence": "inferred"
+    }
+  ],
   "unresolved": [
     {
       "what": "fetch(...)",

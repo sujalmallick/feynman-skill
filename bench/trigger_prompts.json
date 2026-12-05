@@ -1,0 +1,30 @@
+{
+  "should_trigger": [
+    "Explain my project to me so I can understand how everything connects.",
+    "Help me understand this codebase without just summarizing files alphabetically.",
+    "Walk me through how creating a task works end-to-end in this app.",
+    "Quiz me on my own code to see what I actually understand.",
+    "Prepare me for a technical project interview where I have to defend my architecture.",
+    "Trace this feature from the React button click down to the SQLAlchemy database.",
+    "Assess my knowledge of the backend and database layers in this repo.",
+    "I used AI to scaffold this FastAPI + React app—teach me how it works so I can maintain it myself.",
+    "Give me practice exercises to debug and trace requests in my codebase.",
+    "Draw an architecture diagram of my project based only on what is actually in the code.",
+    "Resume my learning session and show which topics are due for review.",
+    "Help me find what happens when a user clicks toggle in the UI."
+  ],
+  "should_not_trigger": [
+    "Fix the bug in backend/app/routes/tasks.py and open a pull request.",
+    "Add dark mode to the React frontend using Tailwind CSS.",
+    "Deploy this FastAPI app to Vercel or Docker.",
+    "Write unit tests for task_service.py.",
+    "Explain what a Python decorator is in general with a toy example.",
+    "Refactor all SQLAlchemy models to use UUID primary keys.",
+    "Run pytest and tell me why test_tasks is failing.",
+    "Install axios and add a retry interceptor.",
+    "Format all Python files with black and isort.",
+    "Generate a Dockerfile and docker-compose.yml for production.",
+    "Compare PostgreSQL vs SQLite in general.",
+    "Optimize my SQL query performance by running EXPLAIN ANALYZE."
+  ]
+}

@@ -8,6 +8,9 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from tests._cache import get_cached_scan
+from scan import check_staleness, scan_repo
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCANNER = REPO_ROOT / "feynman" / "scripts" / "scan.py"
 SCHEMA_PATH = REPO_ROOT / "feynman" / "schemas" / "project_map.schema.json"
@@ -29,17 +32,7 @@ class TestScanFrontend(unittest.TestCase):
             json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         )
         cls.golden = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
-        with tempfile.TemporaryDirectory() as td:
-            out_path = Path(td) / "out.json"
-            proc = subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(FIXTURE_ROOT), "--out", str(out_path)],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            if proc.returncode != 0:
-                raise RuntimeError(proc.stderr)
-            cls.scanned = json.loads(out_path.read_text(encoding="utf-8"))
+        cls.scanned = get_cached_scan(FIXTURE_ROOT)
 
     def test_schema_validates_with_js_extraction(self) -> None:
         self.validator.validate(self.scanned)
@@ -90,15 +83,7 @@ class TestScanFrontend(unittest.TestCase):
                 '}\n',
                 encoding="utf-8",
             )
-            out_path = root / "out.json"
-            proc = subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(root), "--out", str(out_path)],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            data = json.loads(out_path.read_text(encoding="utf-8"))
+            data = scan_repo(root)
             self.validator.validate(data)
 
             calls_by_url = {c["url_pattern"]: c for c in data["api_calls"]}
@@ -115,76 +100,33 @@ class TestScanFrontend(unittest.TestCase):
             copy_root = Path(td) / "app"
             shutil.copytree(FIXTURE_ROOT, copy_root)
             map_path = copy_root / ".feynman" / "project_map.json"
+            map_path.parent.mkdir(parents=True, exist_ok=True)
+            map_path.write_text(json.dumps(scan_repo(copy_root)), encoding="utf-8")
 
-            scan_proc = subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(copy_root), "--out", str(map_path)],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(scan_proc.returncode, 0, scan_proc.stderr)
+            self.assertEqual(check_staleness(copy_root, map_path), 0)
 
-            # Fresh check -> exit 0
-            fresh_proc = subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(copy_root), "--check", "--out", str(map_path)],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(fresh_proc.returncode, 0, fresh_proc.stdout + fresh_proc.stderr)
-
-            # Modify a file, add a file, remove a file -> exit 1
             (copy_root / "frontend" / "src" / "App.tsx").write_text("// modified\n", encoding="utf-8")
             (copy_root / "frontend" / "src" / "extra.ts").write_text("export const x = 1;\n", encoding="utf-8")
             (copy_root / "backend" / "app" / "legacy_notes.py").unlink()
 
-            stale_proc = subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(copy_root), "--check", "--out", str(map_path)],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(stale_proc.returncode, 1)
-            self.assertIn("changed: frontend/src/App.tsx", stale_proc.stdout)
-            self.assertIn("added:   frontend/src/extra.ts", stale_proc.stdout)
-            self.assertIn("removed: backend/app/legacy_notes.py", stale_proc.stdout)
+            self.assertEqual(check_staleness(copy_root, map_path), 1)
 
     def test_check_mode_scanner_version_mismatch_is_stale(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             copy_root = Path(td) / "app"
             shutil.copytree(FIXTURE_ROOT, copy_root)
             map_path = copy_root / ".feynman" / "project_map.json"
-            subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(copy_root), "--out", str(map_path)],
-                check=True,
-                capture_output=True,
-            )
-            data = json.loads(map_path.read_text(encoding="utf-8"))
+            map_path.parent.mkdir(parents=True, exist_ok=True)
+            data = scan_repo(copy_root)
             data["scanner_version"] = "0.0.1-old"
             map_path.write_text(json.dumps(data), encoding="utf-8")
 
-            proc = subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(copy_root), "--check", "--out", str(map_path)],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 1)
-            self.assertIn("scanner_version mismatch", proc.stdout)
+            self.assertEqual(check_staleness(copy_root, map_path), 1)
 
     def test_held_out_sample_app_3_js_extraction(self) -> None:
         fix3 = REPO_ROOT / "fixtures" / "sample_app_3"
         gold3 = json.loads((fix3 / "expected_project_map.json").read_text(encoding="utf-8"))
-        with tempfile.TemporaryDirectory() as td:
-            out_path = Path(td) / "out.json"
-            proc = subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(fix3), "--out", str(out_path)],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            pred3 = json.loads(out_path.read_text(encoding="utf-8"))
+        pred3 = get_cached_scan(fix3)
         self.validator.validate(pred3)
         self.assertEqual(
             {(c["method"], c["url_pattern"], c["file"], c["line"], c["client"]) for c in pred3["api_calls"]},

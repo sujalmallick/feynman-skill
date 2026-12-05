@@ -7,6 +7,9 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from tests._cache import get_cached_scan
+from scan import scan_repo
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCANNER = REPO_ROOT / "feynman" / "scripts" / "scan.py"
 SCHEMA_PATH = REPO_ROOT / "feynman" / "schemas" / "project_map.schema.json"
@@ -27,25 +30,7 @@ class TestScanBackend(unittest.TestCase):
         cls.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         cls.validator = Draft202012Validator(cls.schema)
         cls.golden = json.loads(GOLDEN_PATH.read_text(encoding="utf-8"))
-
-        with tempfile.TemporaryDirectory() as tmpdir:
-            out_path = Path(tmpdir) / "project_map.json"
-            proc = subprocess.run(
-                [
-                    sys.executable,
-                    str(SCANNER),
-                    "--root",
-                    str(FIXTURE_ROOT),
-                    "--out",
-                    str(out_path),
-                ],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            if proc.returncode != 0:
-                raise RuntimeError(f"scan.py failed: {proc.stderr}")
-            cls.scanned = json.loads(out_path.read_text(encoding="utf-8"))
+        cls.scanned = get_cached_scan(FIXTURE_ROOT)
 
     def test_output_validates_against_schema(self) -> None:
         self.validator.validate(self.scanned)
@@ -134,15 +119,7 @@ class TestScanBackend(unittest.TestCase):
                 'app.include_router(router)\n',
                 encoding="utf-8",
             )
-            out_path = root / "out.json"
-            proc = subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(root), "--out", str(out_path)],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            data = json.loads(out_path.read_text(encoding="utf-8"))
+            data = scan_repo(root)
             self.validator.validate(data)
             self.assertEqual(len(data["routes"]), 1)
             self.assertEqual(data["routes"][0]["path"], "/v1/ping")
@@ -168,15 +145,7 @@ class TestScanBackend(unittest.TestCase):
                 (root / d).mkdir()
                 (root / d / "ignored.py").write_text("def x(): pass\n", encoding="utf-8")
             (root / "main.py").write_text("def real(): pass\n", encoding="utf-8")
-            out_path = root / "out.json"
-            proc = subprocess.run(
-                [sys.executable, str(SCANNER), "--root", str(root), "--out", str(out_path)],
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            data = json.loads(out_path.read_text(encoding="utf-8"))
+            data = scan_repo(root)
             self.assertEqual([f["path"] for f in data["files"]], ["main.py"])
 
     def test_cli_help_and_invalid_root_exit_code(self) -> None:

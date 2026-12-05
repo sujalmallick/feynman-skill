@@ -23,14 +23,15 @@ import random
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 try:
-    from js_scan import analyze_js_ts_files
+    from adapters import DEFAULT_ADAPTERS, RepoInventory
 except ImportError:
-    from .js_scan import analyze_js_ts_files
+    from .adapters import DEFAULT_ADAPTERS, RepoInventory
 
 SCHEMA_VERSION = "1.0.0"
 SCANNER_VERSION = "0.1.0"
@@ -64,6 +65,17 @@ EXTENSION_LANGUAGES = {
     ".tsx": "typescript",
     ".js": "javascript",
     ".jsx": "javascript",
+    ".go": "go",
+    ".java": "java",
+    ".kt": "kotlin",
+    ".kts": "kotlin",
+    ".rs": "rust",
+    ".php": "php",
+    ".rb": "ruby",
+    ".cs": "csharp",
+    ".dart": "dart",
+    ".sh": "shell",
+    ".sql": "sql",
     ".json": "json",
     ".html": "html",
     ".css": "css",
@@ -72,7 +84,25 @@ EXTENSION_LANGUAGES = {
     ".toml": "toml",
     ".yml": "yaml",
     ".yaml": "yaml",
+    ".xml": "xml",
 }
+
+CODE_LANGUAGES = frozenset(
+    {
+        "python",
+        "typescript",
+        "javascript",
+        "go",
+        "java",
+        "kotlin",
+        "rust",
+        "php",
+        "ruby",
+        "csharp",
+        "dart",
+        "shell",
+    }
+)
 
 
 def make_evidence(rel_path: str, line: int) -> dict[str, Any]:
@@ -241,7 +271,7 @@ def detect_stack(
     lang_first_file: dict[str, str] = {}
     for f in files_inventory:
         lang = f["language"]
-        if lang in ("python", "typescript", "javascript"):
+        if lang in CODE_LANGUAGES:
             lang_counts[lang] = lang_counts.get(lang, 0) + 1
             lang_first_file.setdefault(lang, f["path"])
 
@@ -350,6 +380,227 @@ def detect_stack(
                                 "name": pkg_name,
                                 "version": None,
                                 "role": role,
+                                "evidence": make_evidence(rel_path, idx),
+                                "confidence": "inferred",
+                            }
+                        )
+
+        elif name == "go.mod":
+            package_managers.append(
+                {
+                    "name": "go",
+                    "manifest_file": rel_path,
+                    "evidence": make_evidence(rel_path, 1),
+                    "confidence": "verified",
+                }
+            )
+            for idx, line in enumerate(text.splitlines(), start=1):
+                m = re.match(r"^\s*(?:require\s+)?([a-zA-Z0-9.\-_~/]+)\s+(v[^\s]+)", line)
+                if m:
+                    frameworks.append(
+                        {
+                            "name": m.group(1),
+                            "version": m.group(2),
+                            "role": "other",
+                            "evidence": make_evidence(rel_path, idx),
+                            "confidence": "inferred",
+                        }
+                    )
+
+        elif name == "pom.xml":
+            package_managers.append(
+                {
+                    "name": "maven",
+                    "manifest_file": rel_path,
+                    "evidence": make_evidence(rel_path, 1),
+                    "confidence": "verified",
+                }
+            )
+            try:
+                root_el = ET.fromstring(text)
+                for dep_el in root_el.iter():
+                    if dep_el.tag.endswith("dependency"):
+                        art = None
+                        ver = None
+                        for child in dep_el:
+                            if child.tag.endswith("artifactId") and child.text:
+                                art = child.text.strip()
+                            elif child.tag.endswith("version") and child.text:
+                                ver = child.text.strip()
+                        if art:
+                            ln = 1
+                            for idx, line in enumerate(text.splitlines(), start=1):
+                                if art in line:
+                                    ln = idx
+                                    break
+                            frameworks.append(
+                                {
+                                    "name": art,
+                                    "version": ver,
+                                    "role": "other",
+                                    "evidence": make_evidence(rel_path, ln),
+                                    "confidence": "inferred",
+                                }
+                            )
+            except ET.ParseError:
+                pass
+
+        elif name in ("build.gradle", "build.gradle.kts"):
+            package_managers.append(
+                {
+                    "name": "gradle",
+                    "manifest_file": rel_path,
+                    "evidence": make_evidence(rel_path, 1),
+                    "confidence": "verified",
+                }
+            )
+            for idx, line in enumerate(text.splitlines(), start=1):
+                m = re.search(
+                    r"(?:implementation|api|testImplementation)\s*\(?\s*[\"']([^:\"']+):([^:\"']+)(?::([^\"']+))?[\"']",
+                    line,
+                )
+                if m:
+                    frameworks.append(
+                        {
+                            "name": m.group(2),
+                            "version": m.group(3),
+                            "role": "other",
+                            "evidence": make_evidence(rel_path, idx),
+                            "confidence": "inferred",
+                        }
+                    )
+
+        elif name == "Cargo.toml":
+            package_managers.append(
+                {
+                    "name": "cargo",
+                    "manifest_file": rel_path,
+                    "evidence": make_evidence(rel_path, 1),
+                    "confidence": "verified",
+                }
+            )
+            in_deps = False
+            for idx, line in enumerate(text.splitlines(), start=1):
+                s = line.strip()
+                if s.startswith("["):
+                    in_deps = s == "[dependencies]"
+                    continue
+                if in_deps and "=" in s and not s.startswith("#"):
+                    dep_name = s.split("=", 1)[0].strip()
+                    ver_m = re.search(r'["\']([^"\']+)["\']', s.split("=", 1)[1])
+                    frameworks.append(
+                        {
+                            "name": dep_name,
+                            "version": ver_m.group(1) if ver_m else None,
+                            "role": "other",
+                            "evidence": make_evidence(rel_path, idx),
+                            "confidence": "inferred",
+                        }
+                    )
+
+        elif name == "composer.json":
+            package_managers.append(
+                {
+                    "name": "composer",
+                    "manifest_file": rel_path,
+                    "evidence": make_evidence(rel_path, 1),
+                    "confidence": "verified",
+                }
+            )
+            try:
+                comp = json.loads(text)
+                req = comp.get("require")
+                if isinstance(req, dict):
+                    for k, v in req.items():
+                        if k != "php" and isinstance(v, str):
+                            frameworks.append(
+                                {
+                                    "name": k,
+                                    "version": v,
+                                    "role": "other",
+                                    "evidence": make_evidence(
+                                        rel_path, find_line_for_key(text, k)
+                                    ),
+                                    "confidence": "inferred",
+                                }
+                            )
+            except json.JSONDecodeError:
+                pass
+
+        elif name == "Gemfile":
+            package_managers.append(
+                {
+                    "name": "bundler",
+                    "manifest_file": rel_path,
+                    "evidence": make_evidence(rel_path, 1),
+                    "confidence": "verified",
+                }
+            )
+            for idx, line in enumerate(text.splitlines(), start=1):
+                m = re.match(r"^\s*gem\s+[\"']([^\"']+)[\"'](?:\s*,\s*[\"']([^\"']+)[\"'])?", line)
+                if m:
+                    frameworks.append(
+                        {
+                            "name": m.group(1),
+                            "version": m.group(2),
+                            "role": "other",
+                            "evidence": make_evidence(rel_path, idx),
+                            "confidence": "inferred",
+                        }
+                    )
+
+        elif name.endswith(".csproj"):
+            package_managers.append(
+                {
+                    "name": "nuget",
+                    "manifest_file": rel_path,
+                    "evidence": make_evidence(rel_path, 1),
+                    "confidence": "verified",
+                }
+            )
+            try:
+                root_el = ET.fromstring(text)
+                for pkg_el in root_el.iter():
+                    if pkg_el.tag.endswith("PackageReference"):
+                        inc = pkg_el.attrib.get("Include")
+                        ver = pkg_el.attrib.get("Version")
+                        if inc:
+                            frameworks.append(
+                                {
+                                    "name": inc,
+                                    "version": ver,
+                                    "role": "other",
+                                    "evidence": make_evidence(rel_path, 1),
+                                    "confidence": "inferred",
+                                }
+                            )
+            except ET.ParseError:
+                pass
+
+        elif name == "pubspec.yaml":
+            package_managers.append(
+                {
+                    "name": "pub",
+                    "manifest_file": rel_path,
+                    "evidence": make_evidence(rel_path, 1),
+                    "confidence": "verified",
+                }
+            )
+            in_deps = False
+            for idx, line in enumerate(text.splitlines(), start=1):
+                if re.match(r"^dependencies:\s*$", line):
+                    in_deps = True
+                    continue
+                if in_deps and line and not line.startswith(" "):
+                    in_deps = False
+                elif in_deps:
+                    m = re.match(r"^\s{2}([A-Za-z0-9_]+):\s*(.*)$", line)
+                    if m and m.group(1) != "flutter":
+                        frameworks.append(
+                            {
+                                "name": m.group(1),
+                                "version": m.group(2).strip() or None,
+                                "role": "other",
                                 "evidence": make_evidence(rel_path, idx),
                                 "confidence": "inferred",
                             }
@@ -1032,23 +1283,137 @@ def detect_frontend_entrypoints(
     return eps
 
 
+def detect_tier1_entrypoints(
+    collected: list[tuple[Path, str, bytes, str]],
+    existing_paths: set[str],
+) -> list[dict[str, Any]]:
+    eps: list[dict[str, Any]] = []
+    main_names = {"main.go", "main.rs", "lib.rs", "Main.java", "Program.cs"}
+    config_names = {"Dockerfile", "docker-compose.yml", "docker-compose.yaml"}
+    for _, rel_path, _, _ in collected:
+        if rel_path in existing_paths:
+            continue
+        name = Path(rel_path).name
+        if name in main_names:
+            eps.append(
+                {
+                    "kind": "cli",
+                    "path": rel_path,
+                    "symbol": None,
+                    "evidence": make_evidence(rel_path, 1),
+                    "confidence": "inferred",
+                }
+            )
+        elif name in config_names or name.startswith("vite.config.") or rel_path.startswith(".github/workflows/"):
+            eps.append(
+                {
+                    "kind": "build",
+                    "path": rel_path,
+                    "symbol": None,
+                    "evidence": make_evidence(rel_path, 1),
+                    "confidence": "inferred",
+                }
+            )
+    return eps
+
+
 def scan_repo(repo_root: Path) -> dict[str, Any]:
     unresolved: list[dict[str, Any]] = []
     collected = walk_repo_files(repo_root, unresolved)
     files_inventory = build_files_inventory(collected)
     stack = detect_stack(collected, files_inventory)
-    py_results = analyze_python_files(collected, unresolved)
-    js_results = analyze_js_ts_files(collected, unresolved)
-    fe_entrypoints = detect_frontend_entrypoints(collected)
 
-    entrypoints = sorted(
-        fe_entrypoints + py_results["entrypoints"],
-        key=lambda x: (x["kind"], x["path"], x["evidence"]["line"]),
+    lang_files: dict[str, int] = {}
+    lang_loc: dict[str, int] = {}
+    for f in files_inventory:
+        lang = f["language"]
+        if lang in CODE_LANGUAGES:
+            lang_files[lang] = lang_files.get(lang, 0) + 1
+            lang_loc[lang] = lang_loc.get(lang, 0) + f["loc"]
+
+    inventory = RepoInventory(
+        repo_root=repo_root,
+        collected=collected,
+        files=files_inventory,
+        stack=stack,
+        language_counts=lang_files,
     )
-    symbols = sorted(
-        py_results["symbols"] + js_results["symbols"],
-        key=lambda x: (x["file"], x["line_start"], x["name"]),
-    )
+
+    entrypoints: list[dict[str, Any]] = detect_frontend_entrypoints(collected)
+    symbols: list[dict[str, Any]] = []
+    routes: list[dict[str, Any]] = []
+    api_calls: list[dict[str, Any]] = []
+    ui_events: list[dict[str, Any]] = []
+    db_models: list[dict[str, Any]] = []
+    db_operations: list[dict[str, Any]] = []
+
+    adapters_by_lang: dict[str, list[tuple[str, int]]] = {}
+    for adapter in DEFAULT_ADAPTERS:
+        if adapter.detect(inventory):
+            res = adapter.extract(inventory, unresolved)
+            entrypoints.extend(res.get("entrypoints", []))
+            symbols.extend(res.get("symbols", []))
+            routes.extend(res.get("routes", []))
+            api_calls.extend(res.get("api_calls", []))
+            ui_events.extend(res.get("ui_events", []))
+            db_models.extend(res.get("db_models", []))
+            db_operations.extend(res.get("db_operations", []))
+            for lang in adapter.languages:
+                if lang_files.get(lang, 0) > 0:
+                    adapters_by_lang.setdefault(lang, []).append(
+                        (adapter.name, adapter.tier)
+                    )
+
+    existing_ep_paths = {e["path"] for e in entrypoints}
+    entrypoints.extend(detect_tier1_entrypoints(collected, existing_ep_paths))
+
+    support_langs: dict[str, Any] = {}
+    unsupported_languages: list[str] = []
+    tier_loc = {1: 0, 2: 0, 3: 0}
+    total_code_loc = sum(lang_loc.values())
+    for lang in sorted(lang_files):
+        used = adapters_by_lang.get(lang, [])
+        if used:
+            tier = max(t for _, t in used)
+            adapter_names = sorted({n for n, _ in used})
+            not_analyzed: list[dict[str, str]] = []
+        else:
+            tier = 1
+            adapter_names = []
+            not_analyzed = [
+                {"reason": f"no adapter for language '{lang}' (Tier 1 inventory only)"}
+            ]
+            unsupported_languages.append(lang)
+        tier_loc[tier] += lang_loc[lang]
+        support_langs[lang] = {
+            "files": lang_files[lang],
+            "loc": lang_loc[lang],
+            "tier": tier,
+            "adapters_used": adapter_names,
+            "not_analyzed": not_analyzed,
+        }
+
+    if total_code_loc > 0:
+        by_tier = {
+            "tier_1": round(tier_loc[1] / total_code_loc, 4),
+            "tier_2": round(tier_loc[2] / total_code_loc, 4),
+            "tier_3": round(tier_loc[3] / total_code_loc, 4),
+        }
+        by_language = {
+            lang: round(lang_loc[lang] / total_code_loc, 4)
+            for lang in sorted(lang_loc)
+        }
+    else:
+        by_tier = {"tier_1": 0.0, "tier_2": 0.0, "tier_3": 0.0}
+        by_language = {}
+
+    entrypoints.sort(key=lambda x: (x["kind"], x["path"], x["evidence"]["line"]))
+    symbols.sort(key=lambda x: (x["file"], x["line_start"], x["name"]))
+    routes.sort(key=lambda x: (x["file"], x["line"], x["method"], x["path"]))
+    api_calls.sort(key=lambda x: (x["file"], x["line"], x["method"], x["url_pattern"]))
+    ui_events.sort(key=lambda x: (x["file"], x["line"], x["event"], x["handler"]))
+    db_models.sort(key=lambda x: (x["file"], x["line"], x["name"]))
+    db_operations.sort(key=lambda x: (x["file"], x["line"], x["operation"]))
     unresolved.sort(key=lambda x: (x["file"], x["line"], x["what"]))
 
     return {
@@ -1057,15 +1422,24 @@ def scan_repo(repo_root: Path) -> dict[str, Any]:
         "mode": "script",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "git_commit": get_git_commit(repo_root),
+        "support": {
+            "coverage": {
+                "total_code_loc": total_code_loc,
+                "by_tier": by_tier,
+                "by_language": by_language,
+            },
+            "languages": support_langs,
+        },
+        "unsupported_languages": unsupported_languages,
         "stack": stack,
         "entrypoints": entrypoints,
         "files": files_inventory,
         "symbols": symbols,
-        "routes": py_results["routes"],
-        "api_calls": js_results["api_calls"],
-        "ui_events": js_results["ui_events"],
-        "db_models": py_results["db_models"],
-        "db_operations": py_results["db_operations"],
+        "routes": routes,
+        "api_calls": api_calls,
+        "ui_events": ui_events,
+        "db_models": db_models,
+        "db_operations": db_operations,
         "external_services": [],
         "flows": [],
         "unresolved": unresolved,

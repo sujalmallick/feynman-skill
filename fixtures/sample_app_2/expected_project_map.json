@@ -4,6 +4,23 @@
   "mode": "script",
   "generated_at": "2026-12-05T16:30:00Z",
   "git_commit": null,
+  "support": {
+    "coverage": {
+      "total_code_loc": 76,
+      "by_tier": { "tier_1": 0.0, "tier_2": 0.0, "tier_3": 1.0 },
+      "by_language": { "python": 1.0 }
+    },
+    "languages": {
+      "python": {
+        "files": 4,
+        "loc": 76,
+        "tier": 3,
+        "adapters_used": ["fastapi_sqlalchemy"],
+        "not_analyzed": []
+      }
+    }
+  },
+  "unsupported_languages": [],
   "stack": {
     "languages": [
       {
@@ -272,6 +289,265 @@
     }
   ],
   "external_services": [],
-  "flows": [],
+  "flows": [
+    {
+      "id": "route:GET:/status",
+      "name": "GET /status",
+      "trigger": {
+        "kind": "external_request",
+        "label": "GET /status",
+        "file": "app/main.py",
+        "line": 13,
+        "evidence": { "file": "app/main.py", "line": 13 },
+        "confidence": "verified"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "route",
+          "name": "GET /status",
+          "summary": "FastAPI route GET /status",
+          "target": "get_status",
+          "file": "app/main.py",
+          "line": 13,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "app/main.py", "line": 13 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 2,
+          "kind": "handler",
+          "name": "get_status",
+          "summary": "Handler get_status",
+          "target": "get_status",
+          "file": "app/main.py",
+          "line": 14,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "app/main.py", "line": 14 },
+          "confidence": "verified"
+        }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "app/main.py", "line": 13 },
+      "confidence": "verified"
+    },
+    {
+      "id": "route:GET:/api/v2/items/",
+      "name": "GET /api/v2/items/",
+      "trigger": {
+        "kind": "external_request",
+        "label": "GET /api/v2/items/",
+        "file": "app/routers/items.py",
+        "line": 19,
+        "evidence": { "file": "app/routers/items.py", "line": 19 },
+        "confidence": "inferred"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "route",
+          "name": "GET /api/v2/items/",
+          "summary": "FastAPI route GET /api/v2/items/",
+          "target": "list_items",
+          "file": "app/routers/items.py",
+          "line": 19,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 19 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 2,
+          "kind": "dependency",
+          "name": "get_db",
+          "summary": "FastAPI Depends(get_db)",
+          "target": "get_db",
+          "file": "app/routers/items.py",
+          "line": 21,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 21 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 3,
+          "kind": "handler",
+          "name": "list_items",
+          "summary": "Handler list_items",
+          "target": "list_items",
+          "file": "app/routers/items.py",
+          "line": 21,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 21 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 4,
+          "kind": "db_operation",
+          "name": "select Item",
+          "summary": "SQLAlchemy select on Item",
+          "target": "Item",
+          "file": "app/routers/items.py",
+          "line": 22,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 22 },
+          "confidence": "verified"
+        }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "app/routers/items.py", "line": 19 },
+      "confidence": "inferred"
+    },
+    {
+      "id": "route:GET:/api/v2/items/batch",
+      "name": "GET /api/v2/items/batch",
+      "trigger": {
+        "kind": "external_request",
+        "label": "GET /api/v2/items/batch",
+        "file": "app/routers/items.py",
+        "line": 25,
+        "evidence": { "file": "app/routers/items.py", "line": 25 },
+        "confidence": "inferred"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "route",
+          "name": "GET /api/v2/items/batch",
+          "summary": "FastAPI route GET /api/v2/items/batch",
+          "target": "batch_items",
+          "file": "app/routers/items.py",
+          "line": 25,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 25 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 2,
+          "kind": "dependency",
+          "name": "get_db",
+          "summary": "FastAPI Depends(get_db)",
+          "target": "get_db",
+          "file": "app/routers/items.py",
+          "line": 26,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 26 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 3,
+          "kind": "handler",
+          "name": "batch_items",
+          "summary": "Handler batch_items",
+          "target": "batch_items",
+          "file": "app/routers/items.py",
+          "line": 26,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 26 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 4,
+          "kind": "db_operation",
+          "name": "execute Item",
+          "summary": "SQLAlchemy execute Item",
+          "target": "Item",
+          "file": "app/routers/items.py",
+          "line": 27,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 27 },
+          "confidence": "verified"
+        }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "app/routers/items.py", "line": 25 },
+      "confidence": "inferred"
+    },
+    {
+      "id": "route:POST:/api/v2/items/batch",
+      "name": "POST /api/v2/items/batch",
+      "trigger": {
+        "kind": "external_request",
+        "label": "POST /api/v2/items/batch",
+        "file": "app/routers/items.py",
+        "line": 25,
+        "evidence": { "file": "app/routers/items.py", "line": 25 },
+        "confidence": "inferred"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "route",
+          "name": "POST /api/v2/items/batch",
+          "summary": "FastAPI route POST /api/v2/items/batch",
+          "target": "batch_items",
+          "file": "app/routers/items.py",
+          "line": 25,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 25 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 2,
+          "kind": "dependency",
+          "name": "get_db",
+          "summary": "FastAPI Depends(get_db)",
+          "target": "get_db",
+          "file": "app/routers/items.py",
+          "line": 26,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 26 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 3,
+          "kind": "handler",
+          "name": "batch_items",
+          "summary": "Handler batch_items",
+          "target": "batch_items",
+          "file": "app/routers/items.py",
+          "line": 26,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 26 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 4,
+          "kind": "db_operation",
+          "name": "execute Item",
+          "summary": "SQLAlchemy execute Item",
+          "target": "Item",
+          "file": "app/routers/items.py",
+          "line": 27,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "app/routers/items.py", "line": 27 },
+          "confidence": "verified"
+        }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "app/routers/items.py", "line": 25 },
+      "confidence": "inferred"
+    }
+  ],
   "unresolved": []
 }

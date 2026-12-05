@@ -47,6 +47,10 @@ def _blank_jsx_prose(sanitized: str) -> str:
             while j >= 0 and chars[j] not in ("<", ";", "{", "}"):
                 j -= 1
             if j >= 0 and chars[j] == "<":
+                # Skip TypeScript generics like useState<Task>() or request<Task[]>()
+                if j > 0 and (chars[j - 1].isalnum() or chars[j - 1] in ("_", "$")):
+                    i += 1
+                    continue
                 # We are entering JSX children after '>'
                 k = i + 1
                 brace_depth = 0

@@ -9,6 +9,9 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from tests._cache import get_cached_scan
+from scan import scan_repo
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCANNER = REPO_ROOT / "feynman" / "scripts" / "scan.py"
 SCHEMA_PATH = REPO_ROOT / "feynman" / "schemas" / "project_map.schema.json"
@@ -17,15 +20,10 @@ FIXTURE_2 = REPO_ROOT / "fixtures" / "sample_app_2"
 
 
 def run_scan(root: Path, out: Path) -> dict:
-    proc = subprocess.run(
-        [sys.executable, str(SCANNER), "--root", str(root), "--out", str(out)],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if proc.returncode != 0:
-        raise RuntimeError(f"scan.py failed: {proc.stderr}")
-    return json.loads(out.read_text(encoding="utf-8"))
+    data = scan_repo(root)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    return data
 
 
 class TestHardening(unittest.TestCase):

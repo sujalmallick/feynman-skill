@@ -4,6 +4,30 @@
   "mode": "script",
   "generated_at": "2026-12-05T16:25:00Z",
   "git_commit": null,
+  "support": {
+    "coverage": {
+      "total_code_loc": 249,
+      "by_tier": { "tier_1": 0.0, "tier_2": 0.0, "tier_3": 1.0 },
+      "by_language": { "python": 0.6064, "typescript": 0.3936 }
+    },
+    "languages": {
+      "python": {
+        "files": 6,
+        "loc": 151,
+        "tier": 3,
+        "adapters_used": ["fastapi_sqlalchemy"],
+        "not_analyzed": []
+      },
+      "typescript": {
+        "files": 4,
+        "loc": 98,
+        "tier": 3,
+        "adapters_used": ["react_vite"],
+        "not_analyzed": []
+      }
+    }
+  },
+  "unsupported_languages": [],
   "stack": {
     "languages": [
       {
@@ -605,11 +629,11 @@
   "external_services": [],
   "flows": [
     {
-      "id": "create_task",
-      "name": "Create Task",
+      "id": "ui_event:frontend/src/App.tsx:29:onSubmit",
+      "name": "onSubmit -> handleCreateTask",
       "trigger": {
         "kind": "ui_event",
-        "label": "onSubmit={handleCreateTask}",
+        "label": "onSubmit",
         "file": "frontend/src/App.tsx",
         "line": 29,
         "evidence": { "file": "frontend/src/App.tsx", "line": 29 },
@@ -619,66 +643,495 @@
         {
           "step_number": 1,
           "kind": "ui_event",
-          "summary": "Form submit calls handleCreateTask",
+          "name": "onSubmit",
+          "summary": "form onSubmit invokes handleCreateTask",
           "target": "handleCreateTask",
           "file": "frontend/src/App.tsx",
           "line": 29,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
           "evidence": { "file": "frontend/src/App.tsx", "line": 29 },
           "confidence": "inferred"
         },
         {
           "step_number": 2,
-          "kind": "api_call",
-          "summary": "createTask sends POST /api/tasks via request wrapper",
-          "target": "POST /api/tasks",
-          "file": "frontend/src/api/tasks.ts",
-          "line": 17,
-          "evidence": { "file": "frontend/src/api/tasks.ts", "line": 17 },
+          "kind": "internal_call",
+          "name": "handleCreateTask",
+          "summary": "Calls handleCreateTask",
+          "target": "handleCreateTask",
+          "file": "frontend/src/App.tsx",
+          "line": 12,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "frontend/src/App.tsx", "line": 12 },
           "confidence": "inferred"
         },
         {
           "step_number": 3,
-          "kind": "route",
-          "summary": "Matches FastAPI route POST /api/tasks/",
-          "target": "POST /api/tasks/",
-          "file": "backend/app/routes/tasks.py",
-          "line": 31,
-          "evidence": { "file": "backend/app/routes/tasks.py", "line": 31 },
+          "kind": "internal_call",
+          "name": "createTask",
+          "summary": "Calls createTask",
+          "target": "createTask",
+          "file": "frontend/src/api/tasks.ts",
+          "line": 16,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "frontend/src/api/tasks.ts", "line": 16 },
           "confidence": "inferred"
         },
         {
           "step_number": 4,
+          "kind": "api_call",
+          "name": "POST /api/tasks",
+          "summary": "wrapper POST /api/tasks",
+          "target": "POST /api/tasks",
+          "file": "frontend/src/api/tasks.ts",
+          "line": 17,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "frontend/src/api/tasks.ts", "line": 17 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 5,
+          "kind": "route",
+          "name": "POST /api/tasks/",
+          "summary": "FastAPI route POST /api/tasks/",
+          "target": "create_task",
+          "file": "backend/app/routes/tasks.py",
+          "line": 31,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 31 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 6,
+          "kind": "dependency",
+          "name": "get_db",
+          "summary": "FastAPI Depends(get_db)",
+          "target": "get_db",
+          "file": "backend/app/routes/tasks.py",
+          "line": 32,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 32 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 7,
           "kind": "handler",
-          "summary": "Route handler create_task receives payload and db session",
+          "name": "create_task",
+          "summary": "Handler create_task",
           "target": "create_task",
           "file": "backend/app/routes/tasks.py",
           "line": 32,
+          "order_basis": "source_order",
+          "conditional": false,
           "evidence": { "file": "backend/app/routes/tasks.py", "line": 32 },
           "confidence": "verified"
         },
         {
-          "step_number": 5,
+          "step_number": 8,
           "kind": "internal_call",
-          "summary": "Calls task_service.create_task_record",
+          "name": "create_task_record",
+          "summary": "Calls create_task_record",
           "target": "create_task_record",
           "file": "backend/app/routes/tasks.py",
           "line": 33,
+          "order_basis": "source_order",
+          "conditional": false,
           "evidence": { "file": "backend/app/routes/tasks.py", "line": 33 },
           "confidence": "verified"
         },
         {
-          "step_number": 6,
+          "step_number": 9,
           "kind": "db_operation",
-          "summary": "Inserts Task row via db.add(task) and db.commit()",
+          "name": "insert Task",
+          "summary": "SQLAlchemy insert Task",
           "target": "Task",
           "file": "backend/app/services/task_service.py",
           "line": 13,
+          "order_basis": "source_order",
+          "conditional": false,
           "evidence": { "file": "backend/app/services/task_service.py", "line": 13 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 10,
+          "kind": "db_operation",
+          "name": "commit",
+          "summary": "SQLAlchemy commit",
+          "target": null,
+          "file": "backend/app/services/task_service.py",
+          "line": 14,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/app/services/task_service.py", "line": 14 },
           "confidence": "verified"
         }
       ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
       "unresolved_notes": [],
       "evidence": { "file": "frontend/src/App.tsx", "line": 29 },
+      "confidence": "inferred"
+    },
+    {
+      "id": "route:POST:/api/tasks/dispatch/{action_name}",
+      "name": "POST /api/tasks/dispatch/{action_name}",
+      "trigger": {
+        "kind": "external_request",
+        "label": "POST /api/tasks/dispatch/{action_name}",
+        "file": "backend/app/routes/tasks.py",
+        "line": 49,
+        "evidence": { "file": "backend/app/routes/tasks.py", "line": 49 },
+        "confidence": "verified"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "route",
+          "name": "POST /api/tasks/dispatch/{action_name}",
+          "summary": "FastAPI route POST /api/tasks/dispatch/{action_name}",
+          "target": "dispatch_action",
+          "file": "backend/app/routes/tasks.py",
+          "line": 49,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 49 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 2,
+          "kind": "dependency",
+          "name": "get_db",
+          "summary": "FastAPI Depends(get_db)",
+          "target": "get_db",
+          "file": "backend/app/routes/tasks.py",
+          "line": 50,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 50 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 3,
+          "kind": "handler",
+          "name": "dispatch_action",
+          "summary": "Handler dispatch_action",
+          "target": "dispatch_action",
+          "file": "backend/app/routes/tasks.py",
+          "line": 50,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 50 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 4,
+          "kind": "unresolved",
+          "name": "getattr",
+          "summary": "Dynamic dispatch via getattr()",
+          "target": null,
+          "file": "backend/app/routes/tasks.py",
+          "line": 51,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 51 },
+          "confidence": "uncertain"
+        }
+      ],
+      "terminates": {
+        "reason": "dynamic_dispatch",
+        "file": "backend/app/routes/tasks.py",
+        "line": 51
+      },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 49 },
+      "confidence": "uncertain"
+    },
+    {
+      "id": "ui_event:frontend/src/App.tsx:40:onClick",
+      "name": "onClick -> handleToggleTask",
+      "trigger": {
+        "kind": "ui_event",
+        "label": "onClick",
+        "file": "frontend/src/App.tsx",
+        "line": 40,
+        "evidence": { "file": "frontend/src/App.tsx", "line": 40 },
+        "confidence": "inferred"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "ui_event",
+          "name": "onClick",
+          "summary": "button onClick invokes handleToggleTask",
+          "target": "handleToggleTask",
+          "file": "frontend/src/App.tsx",
+          "line": 40,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "frontend/src/App.tsx", "line": 40 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 2,
+          "kind": "internal_call",
+          "name": "handleToggleTask",
+          "summary": "Calls handleToggleTask",
+          "target": "handleToggleTask",
+          "file": "frontend/src/App.tsx",
+          "line": 21,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "frontend/src/App.tsx", "line": 21 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 3,
+          "kind": "internal_call",
+          "name": "toggleTask",
+          "summary": "Calls toggleTask",
+          "target": "toggleTask",
+          "file": "frontend/src/api/tasks.ts",
+          "line": 24,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "frontend/src/api/tasks.ts", "line": 24 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 4,
+          "kind": "api_call",
+          "name": "PATCH /api/tasks/{param}/toggle",
+          "summary": "wrapper PATCH /api/tasks/{param}/toggle",
+          "target": "PATCH /api/tasks/{param}/toggle",
+          "file": "frontend/src/api/tasks.ts",
+          "line": 25,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "frontend/src/api/tasks.ts", "line": 25 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 5,
+          "kind": "route",
+          "name": "PATCH /api/tasks/{task_id}/toggle",
+          "summary": "FastAPI route PATCH /api/tasks/{task_id}/toggle",
+          "target": "toggle_task",
+          "file": "backend/app/routes/tasks.py",
+          "line": 36,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 36 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 6,
+          "kind": "dependency",
+          "name": "get_db",
+          "summary": "FastAPI Depends(get_db)",
+          "target": "get_db",
+          "file": "backend/app/routes/tasks.py",
+          "line": 37,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 37 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 7,
+          "kind": "handler",
+          "name": "toggle_task",
+          "summary": "Handler toggle_task",
+          "target": "toggle_task",
+          "file": "backend/app/routes/tasks.py",
+          "line": 37,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 37 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 8,
+          "kind": "internal_call",
+          "name": "toggle_task_done",
+          "summary": "Calls toggle_task_done",
+          "target": "toggle_task_done",
+          "file": "backend/app/routes/tasks.py",
+          "line": 38,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 38 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 9,
+          "kind": "db_operation",
+          "name": "query Task",
+          "summary": "SQLAlchemy query Task",
+          "target": "Task",
+          "file": "backend/app/services/task_service.py",
+          "line": 20,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/app/services/task_service.py", "line": 20 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 10,
+          "kind": "db_operation",
+          "name": "commit",
+          "summary": "SQLAlchemy commit",
+          "target": null,
+          "file": "backend/app/services/task_service.py",
+          "line": 24,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/app/services/task_service.py", "line": 24 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 11,
+          "kind": "external_call",
+          "name": "HTTPException",
+          "summary": "External call HTTPException",
+          "target": "HTTPException",
+          "file": "backend/app/routes/tasks.py",
+          "line": 40,
+          "order_basis": "source_order",
+          "conditional": true,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 40 },
+          "confidence": "verified"
+        }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "frontend/src/App.tsx", "line": 40 },
+      "confidence": "inferred"
+    },
+    {
+      "id": "api_call:frontend/src/api/tasks.ts:31",
+      "name": "DELETE /api/tasks/{param}",
+      "trigger": {
+        "kind": "api_call",
+        "label": "DELETE /api/tasks/{param}",
+        "file": "frontend/src/api/tasks.ts",
+        "line": 31,
+        "evidence": { "file": "frontend/src/api/tasks.ts", "line": 31 },
+        "confidence": "inferred"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "api_call",
+          "name": "DELETE /api/tasks/{param}",
+          "summary": "fetch DELETE /api/tasks/{param}",
+          "target": "DELETE /api/tasks/{param}",
+          "file": "frontend/src/api/tasks.ts",
+          "line": 31,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "frontend/src/api/tasks.ts", "line": 31 },
+          "confidence": "inferred"
+        }
+      ],
+      "terminates": {
+        "reason": "no_matching_route",
+        "file": "frontend/src/api/tasks.ts",
+        "line": 31
+      },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "frontend/src/api/tasks.ts", "line": 31 },
+      "confidence": "inferred"
+    },
+    {
+      "id": "route:GET:/api/tasks/stats",
+      "name": "GET /api/tasks/stats",
+      "trigger": {
+        "kind": "external_request",
+        "label": "GET /api/tasks/stats",
+        "file": "backend/app/routes/tasks.py",
+        "line": 44,
+        "evidence": { "file": "backend/app/routes/tasks.py", "line": 44 },
+        "confidence": "verified"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "kind": "route",
+          "name": "GET /api/tasks/stats",
+          "summary": "FastAPI route GET /api/tasks/stats",
+          "target": "get_task_stats",
+          "file": "backend/app/routes/tasks.py",
+          "line": 44,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 44 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 2,
+          "kind": "dependency",
+          "name": "get_db",
+          "summary": "FastAPI Depends(get_db)",
+          "target": "get_db",
+          "file": "backend/app/routes/tasks.py",
+          "line": 45,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 45 },
+          "confidence": "inferred"
+        },
+        {
+          "step_number": 3,
+          "kind": "handler",
+          "name": "get_task_stats",
+          "summary": "Handler get_task_stats",
+          "target": "get_task_stats",
+          "file": "backend/app/routes/tasks.py",
+          "line": 45,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 45 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 4,
+          "kind": "internal_call",
+          "name": "count_tasks_raw",
+          "summary": "Calls count_tasks_raw",
+          "target": "count_tasks_raw",
+          "file": "backend/app/routes/tasks.py",
+          "line": 46,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/app/routes/tasks.py", "line": 46 },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 5,
+          "kind": "db_operation",
+          "name": "execute",
+          "summary": "SQLAlchemy execute",
+          "target": null,
+          "file": "backend/app/services/task_service.py",
+          "line": 30,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": { "file": "backend/app/services/task_service.py", "line": 30 },
+          "confidence": "verified"
+        }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "backend/app/routes/tasks.py", "line": 44 },
       "confidence": "inferred"
     }
   ],
