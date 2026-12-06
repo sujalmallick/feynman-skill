@@ -53,9 +53,13 @@ Resolve `<skill_dir>` as the directory containing this `SKILL.md` file. Refer to
 2. Summarize to the user in **plain language, max 6 lines**, with **no internal terms** (`tier`, `adapter`, `flow id`, `confidence` labels, `termination reasons`) unless the user asks:
    * State what was understood fully (languages, main user actions/routes).
    * State what could not be followed automatically and why.
+3. **Choose mode (1 question)**: Unless the user already picked one in their prompt, ask which they want first:
+   * **Guided Walkthrough** — explain the project's execution flows in sequence (UI -> API -> Backend -> Database) with verified `path:line` citations, checking in lightly after each flow.
+   * **Knowledge Check** — probe what they already know to map strengths, weak spots, and misconceptions, then fix gaps one concept at a time.
 
-### Phase 3: Baseline Assessment
-Follow [references/assessment_rules.md](./references/assessment_rules.md):
+### Phase 3: Guided Walkthrough OR Knowledge Check
+* **If Guided Walkthrough** (user chose it or said *"I have no idea"* / *"explain first"*): walk through one main flow at a time in execution order (`map_query.py show <flow_id>`), verifying every `path:line` with `verify_claim.py`, and end each flow with one gentle check-in question before moving to the next flow.
+* **If Knowledge Check**, follow [references/assessment_rules.md](./references/assessment_rules.md):
 1. Ask **one question per message** (max **3 baseline questions per topic**). Start each topic with a probe answerable **without reading code** (e.g., *"What do you think happens when you click Add?"*), then move one level up or down based on the answer.
 2. **Stop interrogating when stuck**: After two "I don't know" or very weak answers on a topic, stop asking, teach that concept with a small analogy and a first-level hint, score it low, and move on.
 3. **Do not** show the execution trace or name internal functions before the user attempts an answer; reveal only what the question needs. Never ask a standalone vocabulary-check message when the user already used the term correctly.
