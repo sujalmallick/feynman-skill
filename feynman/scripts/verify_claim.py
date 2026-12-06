@@ -390,12 +390,40 @@ def verify_single_claim(
     }, cached_routes
 
 
+_CITATION_RE = re.compile(
+    r"(?<![A-Za-z0-9_:/\\])([A-Za-z0-9_.\-/\\]+\.[A-Za-z0-9]{1,8}:\d+(?:-\d+)?)"
+)
+
+
 def _extract_sentence_identifiers(sentence: str, citation: str) -> list[str]:
-    cleaned = sentence.replace(citation, " ")
+    """Extract code identifiers from the span adjacent to `citation` in `sentence`."""
+    idx = sentence.find(citation)
+    if idx != -1:
+        # Anchor to the local clause/span between adjacent citations.
+        cit_spans = [(m.start(), m.end()) for m in _CITATION_RE.finditer(sentence)]
+        prev_end = 0
+        next_start = len(sentence)
+        cit_end = idx + len(citation)
+        for s_pos, e_pos in cit_spans:
+            if e_pos <= idx:
+                prev_end = max(prev_end, e_pos)
+            elif s_pos >= cit_end:
+                next_start = min(next_start, s_pos)
+                break
+        # Limit lookback/lookahead around the citation so distant clauses don't leak in.
+        lo = max(prev_end, idx - 120)
+        hi = min(next_start, cit_end + 80)
+        span = sentence[lo:idx] + " " + sentence[cit_end:hi]
+    else:
+        span = sentence
+
+    # Strip any remaining file paths / citations so filename stems aren't treated as symbols.
+    cleaned = _CITATION_RE.sub(" ", span)
+    cleaned = re.sub(r"[A-Za-z0-9_.\-/\\]+/[A-Za-z0-9_.\-/\\]+", " ", cleaned)
     ids: list[str] = []
-    # 1. Backticked code tokens
-    for bt in re.findall(r"`([A-Za-z_][A-Za-z0-9_.]*)`", cleaned):
-        tok = bt.split(".")[-1].split("(")[0]
+    # 1. Backticked code tokens (including calls like `db.commit()` or `fn(arg)`)
+    for bt in re.findall(r"`([A-Za-z_][A-Za-z0-9_.]*(?:\([^`]*\))?)`", cleaned):
+        tok = bt.split("(")[0].split(".")[-1]
         if len(tok) >= 2 and tok not in ids:
             ids.append(tok)
     # 2. snake_case or camelCase/PascalCase identifiers in prose
@@ -408,13 +436,10 @@ def _extract_sentence_identifiers(sentence: str, citation: str) -> list[str]:
 
 def extract_citations_with_context(text: str) -> list[tuple[str, list[str]]]:
     """Extract (citation, expected_identifiers) pairs from markdown/transcript text."""
-    pat = re.compile(
-        r"(?<![A-Za-z0-9_:/\\])([A-Za-z0-9_.\-/\\]+\.[A-Za-z0-9]{1,8}:\d+(?:-\d+)?)"
-    )
     sentences = re.split(r"(?<=[.!?])\s+|\n+", text)
     seen: dict[str, list[str]] = {}
     for sent in sentences:
-        for m in pat.finditer(sent):
+        for m in _CITATION_RE.finditer(sent):
             cit = m.group(1)
             ids = _extract_sentence_identifiers(sent, cit)
             if cit not in seen:

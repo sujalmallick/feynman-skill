@@ -1,0 +1,209 @@
+{
+  "fixture": "sample_app",
+  "description": "Stage 5.2B citation grounding benchmark: >=12 supported (expected ok) and >=15 plausible-but-wrong (expected weak).",
+  "cases": [
+    {
+      "id": "ok-01-add-and-commit-two-in-one",
+      "expected": "ok",
+      "category": "two_citations_in_sentence",
+      "text": "The route handler `create_task` (backend/app/routes/tasks.py:32) calls `create_task_record`, which stages the row and runs `db.commit()` (backend/app/services/task_service.py:14).",
+      "citation": "backend/app/routes/tasks.py:32"
+    },
+    {
+      "id": "ok-02-commit-second-in-sentence",
+      "expected": "ok",
+      "category": "two_citations_in_sentence",
+      "text": "The route handler `create_task` (backend/app/routes/tasks.py:32) calls `create_task_record`, which stages the row and runs `db.commit()` (backend/app/services/task_service.py:14).",
+      "citation": "backend/app/services/task_service.py:14"
+    },
+    {
+      "id": "ok-03-range-add-commit-refresh",
+      "expected": "ok",
+      "category": "range",
+      "text": "New tasks are staged with `db.add(task)` and persisted with `db.commit()` in backend/app/services/task_service.py:13-15.",
+      "citation": "backend/app/services/task_service.py:13-15"
+    },
+    {
+      "id": "ok-04-range-toggle-route",
+      "expected": "ok",
+      "category": "range",
+      "text": "The `toggle_task` endpoint raises `HTTPException` when `toggle_task_done` returns `None` (backend/app/routes/tasks.py:37-41).",
+      "citation": "backend/app/routes/tasks.py:37-41"
+    },
+    {
+      "id": "ok-05-symbol-list-user-tasks",
+      "expected": "ok",
+      "category": "symbol_claim",
+      "text": "`list_user_tasks` queries all `Task` rows ordered by `Task.id` at backend/app/services/task_service.py:8.",
+      "citation": "backend/app/services/task_service.py:8"
+    },
+    {
+      "id": "ok-06-symbol-health-check",
+      "expected": "ok",
+      "category": "symbol_claim",
+      "text": "The `health_check` endpoint at backend/app/main.py:19 returns a static status dictionary.",
+      "citation": "backend/app/main.py:19"
+    },
+    {
+      "id": "ok-07-symbol-task-model",
+      "expected": "ok",
+      "category": "symbol_claim",
+      "text": "The SQLAlchemy `Task` model defines `done` as a non-nullable boolean column at backend/app/models.py:20.",
+      "citation": "backend/app/models.py:20"
+    },
+    {
+      "id": "ok-08-symbol-user-model",
+      "expected": "ok",
+      "category": "symbol_claim",
+      "text": "The `User` model declares a `tasks` relationship at backend/app/models.py:12.",
+      "citation": "backend/app/models.py:12"
+    },
+    {
+      "id": "ok-09-frontend-useeffect",
+      "expected": "ok",
+      "category": "symbol_claim",
+      "text": "On mount, `useEffect` calls `fetchTasks` to populate state in frontend/src/App.tsx:8-10.",
+      "citation": "frontend/src/App.tsx:8-10"
+    },
+    {
+      "id": "ok-10-frontend-handle-create",
+      "expected": "ok",
+      "category": "symbol_claim",
+      "text": "`handleCreateTask` awaits `createTask` and appends the result via `setTasks` at frontend/src/App.tsx:16-17.",
+      "citation": "frontend/src/App.tsx:16-17"
+    },
+    {
+      "id": "ok-11-frontend-handle-toggle",
+      "expected": "ok",
+      "category": "symbol_claim",
+      "text": "`handleToggleTask` calls `toggleTask` and updates matching items in frontend/src/App.tsx:21-24.",
+      "citation": "frontend/src/App.tsx:21-24"
+    },
+    {
+      "id": "ok-12-dispatch-action",
+      "expected": "ok",
+      "category": "symbol_claim",
+      "text": "`dispatch_action` looks up `action_name` on `task_service` with `getattr` at backend/app/routes/tasks.py:51.",
+      "citation": "backend/app/routes/tasks.py:51"
+    },
+    {
+      "id": "ok-13-stats-route",
+      "expected": "ok",
+      "category": "symbol_claim",
+      "text": "`get_task_stats` delegates to `count_tasks_raw` at backend/app/routes/tasks.py:46.",
+      "citation": "backend/app/routes/tasks.py:46"
+    },
+    {
+      "id": "ok-14-include-router",
+      "expected": "ok",
+      "category": "symbol_claim",
+      "text": "`app.include_router` mounts `tasks_router` under `/api` at backend/app/main.py:15.",
+      "citation": "backend/app/main.py:15"
+    },
+    {
+      "id": "weak-01-unrelated-imports-for-commit",
+      "expected": "weak",
+      "category": "unrelated_code",
+      "text": "`db.commit()` persists the new task at backend/app/routes/tasks.py:1.",
+      "citation": "backend/app/routes/tasks.py:1"
+    },
+    {
+      "id": "weak-02-wrong-function-stats-vs-create",
+      "expected": "weak",
+      "category": "wrong_function",
+      "text": "`create_task_record` inserts the new task row at backend/app/routes/tasks.py:46.",
+      "citation": "backend/app/routes/tasks.py:46"
+    },
+    {
+      "id": "weak-03-wrong-function-dispatch-vs-get",
+      "expected": "weak",
+      "category": "wrong_function",
+      "text": "`get_tasks` queries all tasks at backend/app/routes/tasks.py:51.",
+      "citation": "backend/app/routes/tasks.py:51"
+    },
+    {
+      "id": "weak-04-wrong-function-list-vs-count",
+      "expected": "weak",
+      "category": "wrong_function",
+      "text": "`list_user_tasks` returns all tasks ordered by id at backend/app/services/task_service.py:29.",
+      "citation": "backend/app/services/task_service.py:29"
+    },
+    {
+      "id": "weak-05-wrong-function-toggle-vs-create",
+      "expected": "weak",
+      "category": "wrong_function",
+      "text": "`toggle_task_done` flips `task.done` at backend/app/services/task_service.py:12.",
+      "citation": "backend/app/services/task_service.py:12"
+    },
+    {
+      "id": "weak-06-adjacent-unrelated-models-user-for-task-done",
+      "expected": "weak",
+      "category": "adjacent_code",
+      "text": "`Task` sets `done` default to False at backend/app/models.py:8.",
+      "citation": "backend/app/models.py:8"
+    },
+    {
+      "id": "weak-07-unrelated-main-cors-for-health",
+      "expected": "weak",
+      "category": "unrelated_code",
+      "text": "`health_check` returns ok at backend/app/main.py:8.",
+      "citation": "backend/app/main.py:8"
+    },
+    {
+      "id": "weak-08-unrelated-frontend-jsx-for-useeffect",
+      "expected": "weak",
+      "category": "unrelated_code",
+      "text": "`useEffect` loads initial tasks on mount at frontend/src/App.tsx:35.",
+      "citation": "frontend/src/App.tsx:35"
+    },
+    {
+      "id": "weak-09-wrong-function-frontend-toggle-for-create",
+      "expected": "weak",
+      "category": "wrong_function",
+      "text": "`handleCreateTask` submits the form at frontend/src/App.tsx:40.",
+      "citation": "frontend/src/App.tsx:40"
+    },
+    {
+      "id": "weak-10-unrelated-api-wrapper-for-toggle",
+      "expected": "weak",
+      "category": "wrong_function",
+      "text": "`toggleTask` sends a PATCH request at frontend/src/App.tsx:5.",
+      "citation": "frontend/src/App.tsx:5"
+    },
+    {
+      "id": "weak-11-off-by-3-from-health-check",
+      "expected": "weak",
+      "category": "off_by_3",
+      "text": "`health_check` returns status ok at backend/app/main.py:16.",
+      "citation": "backend/app/main.py:16"
+    },
+    {
+      "id": "weak-12-off-by-3-from-dispatch",
+      "expected": "weak",
+      "category": "off_by_3",
+      "text": "`dispatch_action` invokes `getattr` at backend/app/routes/tasks.py:47.",
+      "citation": "backend/app/routes/tasks.py:47"
+    },
+    {
+      "id": "weak-13-off-by-3-from-task-create",
+      "expected": "weak",
+      "category": "off_by_3",
+      "text": "`TaskCreate` defines `title` at backend/app/routes/tasks.py:14.",
+      "citation": "backend/app/routes/tasks.py:14"
+    },
+    {
+      "id": "weak-14-adjacent-unrelated-service-top",
+      "expected": "weak",
+      "category": "adjacent_code",
+      "text": "`count_tasks_raw` runs raw SQL at backend/app/services/task_service.py:1.",
+      "citation": "backend/app/services/task_service.py:1"
+    },
+    {
+      "id": "weak-15-unrelated-frontend-form-for-api-call",
+      "expected": "weak",
+      "category": "unrelated_code",
+      "text": "`fetchTasks` calls the backend API at frontend/src/App.tsx:28.",
+      "citation": "frontend/src/App.tsx:28"
+    }
+  ]
+}
