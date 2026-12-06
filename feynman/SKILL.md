@@ -50,7 +50,7 @@ Resolve `<skill_dir>` as the directory containing this `SKILL.md` file. Refer to
    * `<py> <skill_dir>/scripts/map_query.py coverage --plain`
    * `<py> <skill_dir>/scripts/map_query.py unresolved`
    * `<py> <skill_dir>/scripts/map_query.py flows`
-2. Summarize to the user in **plain language, max 6 lines**, with **no internal terms** (`tier`, `adapter`, `flow id`, `confidence` labels, `termination reasons`) unless the user asks:
+2. Summarize to the user in **max 6 lines** using clear engineering terms (**frontend**, **backend**, **API**, **database**, **auth**, **pipeline**), with **no FEYNMAN-internal jargon** (`tier`, `adapter`, `flow id`, `confidence` labels, `termination reasons`) unless the user asks:
    * State what was understood fully (languages, main user actions/routes).
    * State what could not be followed automatically and why.
 3. **Choose mode (1 question)**: Unless the user already picked one in their prompt, ask which they want first:

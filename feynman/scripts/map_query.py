@@ -32,11 +32,16 @@ def main(argv: list[str] | None = None) -> int:
         help="Path to project_map.json (default: .feynman/project_map.json).",
     )
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("routes", help="List backend routes with file:line and confidence.")
-    sub.add_parser("models", help="List DB models, tables, fields, and relations.")
+    for name, help_text in (
+        ("routes", "List backend routes with file:line and confidence."),
+        ("models", "List DB models, tables, fields, and relations."),
+        ("flows", "List traced execution flows."),
+    ):
+        sp = sub.add_parser(name, help=help_text)
+        sp.add_argument("--search", default=None, help="Case-insensitive substring filter.")
+        sp.add_argument("--limit", type=int, default=None, help="Max items to print.")
     p_sym = sub.add_parser("symbols", help="List symbols, optionally filtered by --file.")
     p_sym.add_argument("--file", default=None, help="Filter symbols by repo-relative file path.")
-    sub.add_parser("flows", help="List traced execution flows.")
     sub.add_parser("unresolved", help="List unresolved items and reasons.")
     p_cov = sub.add_parser("coverage", help="Show language support tiers and LOC coverage.")
     p_cov.add_argument(
@@ -54,21 +59,40 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
 
+    def _filter_items(items: list[str]) -> list[str]:
+        if getattr(args, "search", None):
+            needle = args.search.lower()
+            items = [x for x in items if needle in x.lower()]
+        if getattr(args, "limit", None) is not None and args.limit >= 0:
+            items = items[: args.limit]
+        return items
+
     if args.command == "routes":
-        for r in pm.get("routes", []):
-            ev = r["evidence"]
-            print(f"{r['method']:7s} {r['path']} -> {r['handler']} ({ev['file']}:{ev['line']}) [{r['confidence']}]")
+        lines = [
+            f"{r['method']:7s} {r['path']} -> {r['handler']} ({r['evidence']['file']}:{r['evidence']['line']}) [{r['confidence']}]"
+            for r in pm.get("routes", [])
+        ]
+        for ln in _filter_items(lines):
+            print(ln)
         return 0
 
     if args.command == "models":
+        shown = 0
+        needle = args.search.lower() if getattr(args, "search", None) else None
         for m in pm.get("db_models", []):
             ev = m["evidence"]
             fields = ", ".join(f"{f['name']}:{f['type']}" for f in m.get("fields", []))
             rels = ", ".join(f"{r['name']}->{r['target']}" for r in m.get("relations", []))
-            print(f"{m['name']} (table={m['table']}) ({ev['file']}:{ev['line']}) [{m['confidence']}]")
+            header = f"{m['name']} (table={m['table']}) ({ev['file']}:{ev['line']}) [{m['confidence']}]"
+            if needle and needle not in header.lower() and needle not in fields.lower():
+                continue
+            print(header)
             print(f"  fields: {fields or '(none)'}")
             if rels:
                 print(f"  relations: {rels}")
+            shown += 1
+            if getattr(args, "limit", None) is not None and shown >= args.limit:
+                break
         return 0
 
     if args.command == "symbols":
@@ -83,12 +107,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "flows":
-        for f in pm.get("flows", []):
-            term = (f.get("terminates") or {}).get("reason", "complete")
-            print(
-                f"{f['id']} | steps={len(f.get('steps', []))} | "
-                f"confidence={f['confidence']} | terminates={term}"
-            )
+        lines = [
+            f"{f['id']} | steps={len(f.get('steps', []))} | "
+            f"confidence={f['confidence']} | terminates={(f.get('terminates') or {}).get('reason', 'complete')}"
+            for f in pm.get("flows", [])
+        ]
+        for ln in _filter_items(lines):
+            print(ln)
         return 0
 
     if args.command == "unresolved":

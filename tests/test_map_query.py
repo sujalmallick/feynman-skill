@@ -50,6 +50,15 @@ class TestMapQuery(unittest.TestCase):
                 1,
             )
 
+            # --search and --limit filtering
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc_f = map_query.main(["--map", str(mpath), "routes", "--search", "toggle", "--limit", "1"])
+            self.assertEqual(rc_f, 0)
+            lines = [ln for ln in buf.getvalue().splitlines() if ln.strip()]
+            self.assertEqual(len(lines), 1)
+            self.assertIn("toggle", lines[0])
+
 
 if __name__ == "__main__":
     unittest.main()
