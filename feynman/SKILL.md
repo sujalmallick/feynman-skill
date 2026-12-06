@@ -1,12 +1,10 @@
 ---
 name: feynman
 description: >-
-  Teaches developers how their own codebase works using static analysis,
-  evidence-backed execution flows, per-topic assessment, interactive practice,
-  and interview-style defense. Use when the user asks to "explain my project",
-  "help me understand this codebase", "walk me through how this app works",
-  "quiz me on my code", "prepare me for a project interview", or "trace this
-  feature end-to-end".
+  Evidence-backed Feynman-method codebase tutor using static analysis and
+  verified citations. Only activate when the user explicitly invokes or names
+  the feynman skill; do not auto-activate on general codebase explanation
+  requests.
 compatibility: Requires Python 3.10+ (stdlib only; falls back to manual grep/read if unavailable).
 metadata:
   version: "0.1.0"
