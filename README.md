@@ -67,13 +67,13 @@ FEYNMAN will give you a short, plain-language overview of your project, ask one 
 
 ## Supported Agents
 
-| Agent | Install Command | Official Docs |
-| :--- | :--- | :--- |
-| **Antigravity** | `python3 feynman/scripts/install.py --agent antigravity --scope user` | [Antigravity Skills](https://antigravity.google/docs) |
-| **Claude Code** | `python3 feynman/scripts/install.py --agent claude --scope user` | [Claude Code Skills](https://code.claude.com/docs/en/skills) |
-| **Cursor** | `python3 feynman/scripts/install.py --agent cursor --scope user` | [Cursor Skills](https://cursor.com/docs/context/skills) |
-| **Codex CLI** | `python3 feynman/scripts/install.py --agent codex --scope user` | [Codex Skills](https://developers.openai.com/codex/skills/) |
-| **Gemini CLI** | `python3 feynman/scripts/install.py --agent gemini --scope user` | [Gemini CLI Skills](https://geminicli.com/docs/cli/skills/) |
+| Agent | Install Command | How to Trigger | Official Docs |
+| :--- | :--- | :--- | :--- |
+| **Antigravity** | `python3 feynman/scripts/install.py --agent antigravity --scope user` | `/feynman` or ask naturally | [Antigravity Skills](https://antigravity.google/docs) |
+| **Claude Code** | `python3 feynman/scripts/install.py --agent claude --scope user` | `/feynman` or ask naturally | [Claude Code Skills](https://code.claude.com/docs/en/skills) |
+| **Cursor** | `python3 feynman/scripts/install.py --agent cursor --scope user` | `/feynman` or ask naturally | [Cursor Skills](https://cursor.com/docs/context/skills) |
+| **Codex CLI** | `python3 feynman/scripts/install.py --agent codex --scope user` | `$feynman` or ask naturally | [Codex Skills](https://developers.openai.com/codex/skills/) |
+| **Gemini CLI** | `python3 feynman/scripts/install.py --agent gemini --scope user` | Ask naturally (auto-activates) | [Gemini CLI Skills](https://geminicli.com/docs/cli/skills/) |
 
 ---
 
