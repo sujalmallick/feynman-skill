@@ -58,13 +58,18 @@ Resolve `<skill_dir>` as the directory containing this `SKILL.md` file. Refer to
    * **Knowledge Check** — probe what they already know to map strengths, weak spots, and misconceptions, then fix gaps one concept at a time.
 
 ### Phase 3: Guided Walkthrough OR Knowledge Check
-* **If Guided Walkthrough** (user chose it or said *"I have no idea"* / *"explain first"*): walk through one main flow at a time in execution order (`map_query.py show <flow_id>`), verifying every `path:line` with `verify_claim.py`, and end each flow with one gentle check-in question before moving to the next flow.
+* **If Guided Walkthrough** (user chose it or said *"I have no idea"* / *"explain first"*):
+  1. Query all routes, models, and flows (`map_query.py routes`, `map_query.py models`, `map_query.py flows`), and inspect any key orchestration/graph/config files so **all** major parts (frontend pages, API routes, services/AI nodes, database engine & models, auth/workers) are included—not just one flow.
+  2. Present a **Detailed Components Table** (`Part / Layer` | `Files (path:line)` | `Tech / Nodes / DB` | `What It Does`) and a **Mermaid Flow-of-Execution Diagram** following [references/architecture_and_diagrams.md](./references/architecture_and_diagrams.md), verifying every `path:line` with `verify_claim.py`.
+  3. Walk through the primary execution flows in sequence.
+  4. Tell the user you will now ask questions one at a time to check their strengths and weaknesses, build a **Strengths & Weaknesses Report**, and then explain any weak areas together—and ask **1** opening question.
 * **If Knowledge Check**, follow [references/assessment_rules.md](./references/assessment_rules.md):
 1. Ask **one question per message** (max **3 baseline questions per topic**). Start each topic with a probe answerable **without reading code** (e.g., *"What do you think happens when you click Add?"*), then move one level up or down based on the answer.
 2. **Stop interrogating when stuck**: After two "I don't know" or very weak answers on a topic, stop asking, teach that concept with a small analogy and a first-level hint, score it low, and move on.
 3. **Do not** show the execution trace or name internal functions before the user attempts an answer; reveal only what the question needs. Never ask a standalone vocabulary-check message when the user already used the term correctly.
 4. Score each topic `0–4` strictly from observed answers and persist each with:
    `<py> <skill_dir>/scripts/progress.py record-assessment --topic <t> --score <0-4> --hints-used <N> --question "..." --answer "..." --cite <file:line>`
+5. Once the baseline topics are assessed, show a **Strengths & Weaknesses Report** (table of topic, score `0–4`, observed strength, and gap/misconception) before starting Phase 4 to fix the weaknesses one by one.
 
 ### Phase 4: Teach Loop (One Concept at a Time)
 Follow [references/teaching_methodology.md](./references/teaching_methodology.md) and [references/flow_tracing.md](./references/flow_tracing.md):
