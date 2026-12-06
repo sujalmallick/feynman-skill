@@ -208,29 +208,126 @@ class TestProgress(unittest.TestCase):
             with self.assertRaises(ValueError):
                 progress.validate_progress({"bad": True})
 
-    def test_hints_needed_scales_down_with_score(self) -> None:
+    def test_record_assessment_hints_used_and_negative_rejection(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             pfile = Path(td) / "progress.json"
             progress.main(["--file", str(pfile), "init"])
-            expected_hints = {0: 3, 1: 2, 2: 1, 3: 0, 4: 0}
-            for score, exp in expected_hints.items():
-                progress.main(
-                    [
-                        "--file",
-                        str(pfile),
-                        "record-assessment",
-                        "--topic",
-                        "apis",
-                        "--score",
-                        str(score),
-                        "--question",
-                        "q",
-                        "--answer",
-                        "a",
-                    ]
-                )
-                data = json.loads(pfile.read_text(encoding="utf-8"))
-                self.assertEqual(data["topics"]["apis"]["hints_needed"], exp)
+
+            # Default --hints-used is 0 even when score is 0 or 1
+            rc0 = progress.main(
+                [
+                    "--file",
+                    str(pfile),
+                    "record-assessment",
+                    "--topic",
+                    "apis",
+                    "--score",
+                    "1",
+                    "--question",
+                    "q",
+                    "--answer",
+                    "a",
+                ]
+            )
+            self.assertEqual(rc0, 0)
+            data0 = json.loads(pfile.read_text(encoding="utf-8"))
+            self.assertEqual(data0["topics"]["apis"]["hints_needed"], 0)
+
+            # Explicit --hints-used 2 records 2 regardless of score
+            rc1 = progress.main(
+                [
+                    "--file",
+                    str(pfile),
+                    "record-assessment",
+                    "--topic",
+                    "apis",
+                    "--score",
+                    "3",
+                    "--hints-used",
+                    "2",
+                    "--question",
+                    "q2",
+                    "--answer",
+                    "a2",
+                ]
+            )
+            self.assertEqual(rc1, 0)
+            data1 = json.loads(pfile.read_text(encoding="utf-8"))
+            self.assertEqual(data1["topics"]["apis"]["hints_needed"], 2)
+
+            # Negative --hints-used rejected
+            rc_bad = progress.main(
+                [
+                    "--file",
+                    str(pfile),
+                    "record-assessment",
+                    "--topic",
+                    "apis",
+                    "--score",
+                    "2",
+                    "--hints-used",
+                    "-1",
+                    "--question",
+                    "q3",
+                    "--answer",
+                    "a3",
+                ]
+            )
+            self.assertEqual(rc_bad, 2)
+
+    def test_schema_migration_from_1_0_0_to_1_1_0(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            pfile = Path(td) / "progress.json"
+            old_data = {
+                "schema_version": "1.0.0",
+                "updated_at": "2026-12-01T00:00:00Z",
+                "project_map_generated_at": None,
+                "git_commit": None,
+                "topics": {
+                    "databases": {
+                        "level": 2,
+                        "last_assessed": "2026-12-01T00:00:00Z",
+                        "evidence": [],
+                        "misconceptions": [],
+                    }
+                },
+                "sessions": [],
+                "practice_history": [],
+            }
+            pfile.write_text(json.dumps(old_data), encoding="utf-8")
+            self.assertEqual(progress.main(["--file", str(pfile), "show"]), 0)
+            migrated = json.loads(pfile.read_text(encoding="utf-8"))
+            self.assertEqual(migrated["schema_version"], "1.1.0")
+            self.assertEqual(migrated["topics"]["databases"]["hints_needed"], 0)
+            self.assertIsNone(migrated["topics"]["databases"]["next_review"])
+            self.validator.validate(migrated)
+
+    def test_next_ordering_prioritizes_higher_hints_needed_at_same_level(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            pfile = Path(td) / "progress.json"
+            progress.main(["--file", str(pfile), "init"])
+            data = json.loads(pfile.read_text(encoding="utf-8"))
+            for t in data["topics"]:
+                data["topics"][t]["level"] = 4
+                data["topics"][t]["next_review"] = "2099-01-01T00:00:00Z"
+            data["topics"]["apis"]["level"] = 2
+            data["topics"]["apis"]["hints_needed"] = 0
+            data["topics"]["apis"]["next_review"] = "2020-01-01T00:00:00Z"
+            data["topics"]["databases"]["level"] = 2
+            data["topics"]["databases"]["hints_needed"] = 3
+            data["topics"]["databases"]["next_review"] = "2020-01-05T00:00:00Z"
+            progress.atomic_write_json(pfile, data)
+
+            import io
+            from contextlib import redirect_stdout
+
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = progress.main(["--file", str(pfile), "next"])
+            self.assertEqual(rc, 0)
+            out = buf.getvalue()
+            # Same level=2, but databases had more hints_needed (3 > 0), so it comes first
+            self.assertLess(out.index("databases"), out.index("apis"))
 
 
 if __name__ == "__main__":

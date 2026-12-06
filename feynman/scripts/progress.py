@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
 DEFAULT_TOPICS = (
     "programming_basics",
     "frontend",
@@ -129,13 +129,35 @@ def atomic_write_json(path: Path, data: dict[str, Any]) -> None:
         raise
 
 
+def _migrate_progress(data: Any) -> bool:
+    """Migrate older schema_version progress files (e.g. 1.0.0 -> 1.1.0)."""
+    if not isinstance(data, dict):
+        return False
+    ver = data.get("schema_version")
+    if ver == SCHEMA_VERSION:
+        return False
+    if ver != "1.0.0":
+        return False
+    data["schema_version"] = SCHEMA_VERSION
+    topics = data.get("topics")
+    if isinstance(topics, dict):
+        for tval in topics.values():
+            if isinstance(tval, dict):
+                tval.setdefault("next_review", None)
+                tval.setdefault("hints_needed", 0)
+    return True
+
+
 def load_progress(path: Path) -> dict[str, Any]:
     if not path.is_file():
         raise FileNotFoundError(f"Progress file not found: {path}. Run 'init' first.")
     try:
         raw = path.read_text(encoding="utf-8")
         data = json.loads(raw)
+        migrated = _migrate_progress(data)
         validate_progress(data)
+        if migrated:
+            atomic_write_json(path, data)
         return data
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         ts = utc_now().strftime("%Y%m%dT%H%M%SZ")
@@ -156,7 +178,7 @@ def _empty_topic() -> dict[str, Any]:
         "next_review": None,
         "evidence": [],
         "misconceptions": [],
-        "hints_needed": 3,
+        "hints_needed": 0,
     }
 
 
@@ -211,9 +233,13 @@ def cmd_record_assessment(
     question: str,
     answer: str,
     citations: list[str] | None,
+    hints_used: int = 0,
 ) -> int:
     if not (0 <= score <= 4):
         print("Error: --score must be between 0 and 4.", file=sys.stderr)
+        return 2
+    if hints_used < 0:
+        print("Error: --hints-used must be >= 0.", file=sys.stderr)
         return 2
     data = load_progress(progress_path)
     now = utc_now()
@@ -221,7 +247,7 @@ def cmd_record_assessment(
     t["level"] = score
     t["last_assessed"] = iso_utc(now)
     t["next_review"] = iso_utc(now + timedelta(days=REVIEW_DAYS_BY_LEVEL[score]))
-    t["hints_needed"] = max(0, 3 - score)
+    t["hints_needed"] = hints_used
     t["evidence"].append(
         {
             "timestamp": iso_utc(now),
@@ -320,18 +346,18 @@ def cmd_record_practice(
 def cmd_next(progress_path: Path) -> int:
     data = load_progress(progress_path)
     now_iso = iso_utc()
-    due: list[tuple[int, str, str]] = []
+    due: list[tuple[int, int, str, str]] = []
     for name, info in data["topics"].items():
         nr = info.get("next_review")
         if nr is None or nr <= now_iso:
-            due.append((info["level"], nr or "", name))
-    due.sort(key=lambda x: (x[0], x[1], x[2]))
+            due.append((info["level"], -int(info.get("hints_needed", 0)), nr or "", name))
+    due.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
     if not due:
         print("No topics currently due for review.")
         return 0
-    print("Topics due for review (weakest first):")
-    for lvl, nr, name in due:
-        print(f"  - {name} (level={lvl}/4, next_review={nr or 'never'})")
+    print("Topics due for review (weakest first, then most hints needed):")
+    for lvl, neg_hints, nr, name in due:
+        print(f"  - {name} (level={lvl}/4, hints={-neg_hints}, next_review={nr or 'never'})")
     return 0
 
 
@@ -388,6 +414,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p_rec.add_argument("--score", type=int, required=True)
     p_rec.add_argument("--question", required=True)
     p_rec.add_argument("--answer", required=True)
+    p_rec.add_argument("--hints-used", type=int, default=0, dest="hints_used")
     p_rec.add_argument("--cite", action="append", default=[])
 
     p_am = sub.add_parser("add-misconception", help="Record an active misconception.")
@@ -428,7 +455,13 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_show(ppath, args.as_json)
         if args.command == "record-assessment":
             return cmd_record_assessment(
-                ppath, args.topic, args.score, args.question, args.answer, args.cite
+                ppath,
+                args.topic,
+                args.score,
+                args.question,
+                args.answer,
+                args.cite,
+                hints_used=args.hints_used,
             )
         if args.command == "add-misconception":
             return cmd_add_misconception(
