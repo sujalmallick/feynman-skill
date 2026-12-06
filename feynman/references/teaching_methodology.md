@@ -21,6 +21,7 @@ When the user selects **Guided Walkthrough** (or says they have no idea / want a
 5. **Check Question (Teach-Back)**: Ask the user to explain the behavior or predict an outcome in their own words before moving on.
 
 ## Strict Pedagogical Rules
+* **Strict sequential order (never random)**: Teach and question strictly in **one connected execution order** (e.g., Frontend -> API -> Auth/Security -> Core Logic/Pipeline -> Database -> Background Jobs), **one subsystem per turn** with full depth (inputs, outputs, DB tables, error/security handling). Never dump multiple unrelated parts and ask a random question from the middle.
 * **Ask before telling**: Never reveal the answer before the user attempts it.
 * **Teach-back requirement**: A topic advances only when the user can explain *why* in their own words, not when they echo terminology.
 * **Name misconceptions explicitly**: If the user confuses two concepts (e.g., client-side state vs. database persistence, or route matching vs. handler execution), state the misconception kindly and clearly, then record it with `progress.py add-misconception`.
