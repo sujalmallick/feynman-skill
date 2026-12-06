@@ -29,6 +29,11 @@ Assess knowledge **per topic** (never one global level). Score only from observe
   * *Probe B*: "What are the trade-offs of raw SQL at `<file:line>` vs. ORM queries here?"
 
 ## Anti-Inflation & Baseline Protocol
-* Baseline: ask **3–5 probing questions per topic** grounded in the user's own `project_map.json`.
+* **Exactly ONE question per message**: Never ask two questions in the same turn.
+* **First probe without code**: The first probe per topic must be answerable without reading code (e.g., *"What do you think happens when you click Add?"*), then move one level up or down based on the answer.
+* **Do not pre-reveal**: Never show the execution trace or name internal functions before the user attempts an answer; reveal only what the question needs.
+* **Check vocabulary first**: Never assume terms like `session`, `commit`, or `dependency injection`—check the user knows the term before building a question on it, but **never** ask a standalone vocabulary-check message when the user already used the term correctly.
+* Baseline: ask **at most 3 baseline questions per topic** grounded in the user's own `project_map.json`.
+* **Switch to teaching when stuck**: After **two "I don't know" or very weak answers** on a topic, **stop asking**, teach that concept with a small analogy and a first-level hint, score the topic low (`0` or `1`), and move on.
 * Never award Level 3+ if the user needed L2–L4 hints or missed a key error path.
 * Persist every score with `progress.py record-assessment --topic <t> --score <0-4> --question "..." --answer "..." --cite <file:line>`.

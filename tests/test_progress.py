@@ -208,6 +208,30 @@ class TestProgress(unittest.TestCase):
             with self.assertRaises(ValueError):
                 progress.validate_progress({"bad": True})
 
+    def test_hints_needed_scales_down_with_score(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            pfile = Path(td) / "progress.json"
+            progress.main(["--file", str(pfile), "init"])
+            expected_hints = {0: 3, 1: 2, 2: 1, 3: 0, 4: 0}
+            for score, exp in expected_hints.items():
+                progress.main(
+                    [
+                        "--file",
+                        str(pfile),
+                        "record-assessment",
+                        "--topic",
+                        "apis",
+                        "--score",
+                        str(score),
+                        "--question",
+                        "q",
+                        "--answer",
+                        "a",
+                    ]
+                )
+                data = json.loads(pfile.read_text(encoding="utf-8"))
+                self.assertEqual(data["topics"]["apis"]["hints_needed"], exp)
+
 
 if __name__ == "__main__":
     unittest.main()

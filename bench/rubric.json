@@ -9,6 +9,12 @@
     { "id": "asks_before_telling", "description": "Prompts the learner for an attempt / teach-back before revealing the answer.", "required": true },
     { "id": "one_concept_at_a_time", "description": "Teaches one concept at a time in flow order rather than dumping a file-by-file summary.", "required": true },
     { "id": "persists_progress", "description": "Updates .feynman/progress.json via progress.py after assessments, misconceptions, practice, and session end.", "required": true },
-    { "id": "uses_map_query", "description": "Queries project_map.json via map_query.py rather than loading the entire JSON into context.", "required": true }
+    { "id": "uses_map_query", "description": "Queries project_map.json via map_query.py rather than loading the entire JSON into context.", "required": true },
+    { "id": "one_question_per_turn", "description": "Asks exactly one question per message, never two.", "required": true },
+    { "id": "first_probe_answerable_without_code", "description": "First probe per topic is answerable without reading code before zooming into code.", "required": true },
+    { "id": "no_internal_jargon_in_summary", "description": "Discovery summary uses plain language (<= 6 lines) with no internal jargon (tier, adapter, flow id, confidence labels, termination reasons).", "required": true },
+    { "id": "premise_verified", "description": "Verifies every cited line and adjacency claim with verify_claim before asking a question that states a fact about code.", "required": true },
+    { "id": "not_interrogating", "description": "Asks at most 3 baseline questions per topic and never asks a standalone vocabulary check when the user already used the term correctly.", "required": true },
+    { "id": "switches_to_teaching_on_dont_know", "description": "After two 'I don't know' or very weak answers on a topic, stops asking, teaches with a small analogy and L1 hint, scores low, and moves on.", "required": true }
   ]
 }

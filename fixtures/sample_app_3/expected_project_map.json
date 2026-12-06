@@ -517,6 +517,69 @@
       "unresolved_notes": [],
       "evidence": { "file": "src/hooks/useTasks.js", "line": 10 },
       "confidence": "inferred"
+    },
+    {
+      "id": "route:GET:/api/tasks",
+      "name": "GET /api/tasks",
+      "trigger": {
+        "kind": "external_request",
+        "label": "GET /api/tasks",
+        "file": "backend/main.py",
+        "line": 6,
+        "evidence": { "file": "backend/main.py", "line": 6 },
+        "confidence": "verified"
+      },
+      "steps": [
+        { "step_number": 1, "kind": "route", "name": "GET /api/tasks", "summary": "FastAPI route GET /api/tasks", "target": "list_tasks", "file": "backend/main.py", "line": 6, "order_basis": "framework_lifecycle", "conditional": false, "evidence": { "file": "backend/main.py", "line": 6 }, "confidence": "verified" },
+        { "step_number": 2, "kind": "handler", "name": "list_tasks", "summary": "Handler list_tasks", "target": "list_tasks", "file": "backend/main.py", "line": 7, "order_basis": "source_order", "conditional": false, "evidence": { "file": "backend/main.py", "line": 7 }, "confidence": "verified" }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "backend/main.py", "line": 6 },
+      "confidence": "verified"
+    },
+    {
+      "id": "route:POST:/api/tasks",
+      "name": "POST /api/tasks",
+      "trigger": {
+        "kind": "external_request",
+        "label": "POST /api/tasks",
+        "file": "backend/main.py",
+        "line": 11,
+        "evidence": { "file": "backend/main.py", "line": 11 },
+        "confidence": "verified"
+      },
+      "steps": [
+        { "step_number": 1, "kind": "route", "name": "POST /api/tasks", "summary": "FastAPI route POST /api/tasks", "target": "create_task", "file": "backend/main.py", "line": 11, "order_basis": "framework_lifecycle", "conditional": false, "evidence": { "file": "backend/main.py", "line": 11 }, "confidence": "verified" },
+        { "step_number": 2, "kind": "handler", "name": "create_task", "summary": "Handler create_task", "target": "create_task", "file": "backend/main.py", "line": 12, "order_basis": "source_order", "conditional": false, "evidence": { "file": "backend/main.py", "line": 12 }, "confidence": "verified" }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "backend/main.py", "line": 11 },
+      "confidence": "verified"
+    },
+    {
+      "id": "route:DELETE:/api/tasks/{task_id}",
+      "name": "DELETE /api/tasks/{task_id}",
+      "trigger": {
+        "kind": "external_request",
+        "label": "DELETE /api/tasks/{task_id}",
+        "file": "backend/main.py",
+        "line": 16,
+        "evidence": { "file": "backend/main.py", "line": 16 },
+        "confidence": "verified"
+      },
+      "steps": [
+        { "step_number": 1, "kind": "route", "name": "DELETE /api/tasks/{task_id}", "summary": "FastAPI route DELETE /api/tasks/{task_id}", "target": "delete_task", "file": "backend/main.py", "line": 16, "order_basis": "framework_lifecycle", "conditional": false, "evidence": { "file": "backend/main.py", "line": 16 }, "confidence": "verified" },
+        { "step_number": 2, "kind": "handler", "name": "delete_task", "summary": "Handler delete_task", "target": "delete_task", "file": "backend/main.py", "line": 17, "order_basis": "source_order", "conditional": false, "evidence": { "file": "backend/main.py", "line": 17 }, "confidence": "verified" }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "backend/main.py", "line": 16 },
+      "confidence": "verified"
     }
   ],
   "unresolved": [

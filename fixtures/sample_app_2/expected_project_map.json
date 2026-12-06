@@ -547,6 +547,27 @@
       "unresolved_notes": [],
       "evidence": { "file": "app/routers/items.py", "line": 25 },
       "confidence": "inferred"
+    },
+    {
+      "id": "route:POST:/echo",
+      "name": "POST /echo",
+      "trigger": {
+        "kind": "external_request",
+        "label": "POST /echo",
+        "file": "app/main.py",
+        "line": 18,
+        "evidence": { "file": "app/main.py", "line": 18 },
+        "confidence": "verified"
+      },
+      "steps": [
+        { "step_number": 1, "kind": "route", "name": "POST /echo", "summary": "FastAPI route POST /echo", "target": "post_echo", "file": "app/main.py", "line": 18, "order_basis": "framework_lifecycle", "conditional": false, "evidence": { "file": "app/main.py", "line": 18 }, "confidence": "verified" },
+        { "step_number": 2, "kind": "handler", "name": "post_echo", "summary": "Handler post_echo", "target": "post_echo", "file": "app/main.py", "line": 19, "order_basis": "source_order", "conditional": false, "evidence": { "file": "app/main.py", "line": 19 }, "confidence": "verified" }
+      ],
+      "terminates": { "reason": "complete" },
+      "truncated": false,
+      "unresolved_notes": [],
+      "evidence": { "file": "app/main.py", "line": 18 },
+      "confidence": "verified"
     }
   ],
   "unresolved": []

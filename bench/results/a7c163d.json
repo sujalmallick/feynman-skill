@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0.0",
+  "git_commit": "a7c163d2c24d81873284b5f7cf641dbdd89dd8fb",
+  "generated_at": "2026-12-06T14:38:11Z",
+  "scanner_metrics": {
+    "sample_app": {
+      "routes": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 6,
+        "gold": 6,
+        "tp": 6
+      },
+      "db_models": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 2,
+        "gold": 2,
+        "tp": 2
+      },
+      "db_operations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 6,
+        "gold": 6,
+        "tp": 6
+      },
+      "symbols": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 16,
+        "gold": 16,
+        "tp": 16
+      },
+      "api_calls": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 4,
+        "gold": 4,
+        "tp": 4
+      },
+      "ui_events": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 3,
+        "gold": 3,
+        "tp": 3
+      }
+    },
+    "sample_app_2": {
+      "routes": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 5,
+        "gold": 5,
+        "tp": 5
+      },
+      "db_models": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 1,
+        "gold": 1,
+        "tp": 1
+      },
+      "db_operations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 2,
+        "gold": 2,
+        "tp": 2
+      },
+      "symbols": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 8,
+        "gold": 8,
+        "tp": 8
+      }
+    },
+    "sample_app_3": {
+      "routes": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 3,
+        "gold": 3,
+        "tp": 3
+      },
+      "db_models": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 0,
+        "gold": 0,
+        "tp": 0
+      },
+      "db_operations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 0,
+        "gold": 0,
+        "tp": 0
+      },
+      "symbols": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 3,
+        "gold": 3,
+        "tp": 3
+      },
+      "api_calls": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 3,
+        "gold": 3,
+        "tp": 3
+      },
+      "ui_events": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "pred": 1,
+        "gold": 1,
+        "tp": 1
+      }
+    }
+  },
+  "tracer_metrics": {
+    "emitted_flows": 22,
+    "golden_flows": 22,
+    "flow_precision": 1.0,
+    "exact_match_rate": 1.0,
+    "hop_precision": 1.0,
+    "hop_recall": 1.0,
+    "verified_hop_precision": 1.0,
+    "wrong_verified_hops": 0,
+    "fabricated_edges": 0
+  },
+  "test_suite": {
+    "total_tests": 62,
+    "passed": true,
+    "duration_seconds": 28.937
+  },
+  "verify_claim_cross_check": {
+    "total_citations": 133,
+    "ok_citations": 133
+  },
+  "transcript_grounding": {
+    "total": 30,
+    "ok": 15,
+    "weak": 15,
+    "missing": 0,
+    "out_of_range": 0,
+    "ok_rate": 0.5,
+    "weak_rate": 0.5,
+    "missing_rate": 0.0,
+    "out_of_range_rate": 0.0,
+    "files": [
+      {
+        "file": "bench/transcripts/antigravity/2026-12-06-baseline-replay.md",
+        "total": 2,
+        "ok": 1,
+        "weak": 1,
+        "missing": 0,
+        "out_of_range": 0
+      },
+      {
+        "file": "bench/transcripts/antigravity/2026-12-06-injection-test.md",
+        "total": 10,
+        "ok": 4,
+        "weak": 6,
+        "missing": 0,
+        "out_of_range": 0
+      },
+      {
+        "file": "bench/transcripts/antigravity/2026-12-06-learner-a-misconception.md",
+        "total": 10,
+        "ok": 6,
+        "weak": 4,
+        "missing": 0,
+        "out_of_range": 0
+      },
+      {
+        "file": "bench/transcripts/antigravity/2026-12-06-learner-b-lost.md",
+        "total": 3,
+        "ok": 0,
+        "weak": 3,
+        "missing": 0,
+        "out_of_range": 0
+      },
+      {
+        "file": "bench/transcripts/antigravity/2026-12-06-learner-c-strong.md",
+        "total": 5,
+        "ok": 4,
+        "weak": 1,
+        "missing": 0,
+        "out_of_range": 0
+      }
+    ]
+  },
+  "command_audit": {
+    "files_checked": 5,
+    "files_with_logs": 5,
+    "total_entries": 73,
+    "violations": [],
+    "passed": true
+  }
+}

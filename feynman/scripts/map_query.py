@@ -38,7 +38,12 @@ def main(argv: list[str] | None = None) -> int:
     p_sym.add_argument("--file", default=None, help="Filter symbols by repo-relative file path.")
     sub.add_parser("flows", help="List traced execution flows.")
     sub.add_parser("unresolved", help="List unresolved items and reasons.")
-    sub.add_parser("coverage", help="Show language support tiers and LOC coverage.")
+    p_cov = sub.add_parser("coverage", help="Show language support tiers and LOC coverage.")
+    p_cov.add_argument(
+        "--plain",
+        action="store_true",
+        help="Print a plain-language summary without internal tier or adapter jargon.",
+    )
     p_show = sub.add_parser("show", help="Show full compact details of a flow by ID.")
     p_show.add_argument("flow_id", help="Flow ID to display.")
 
@@ -95,6 +100,25 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "coverage":
         sup = pm.get("support", {})
         cov = sup.get("coverage", {})
+        if args.plain:
+            langs = sup.get("languages", {})
+            supported = [k for k, v in langs.items() if v.get("tier", 1) >= 2]
+            unsupported = pm.get("unsupported_languages", [])
+            unres_count = len(pm.get("unresolved", []))
+            print(
+                f"Analyzed {cov.get('total_code_loc', 0)} lines of code across "
+                f"{', '.join(supported) if supported else 'no supported languages'}."
+            )
+            if unsupported:
+                print(
+                    f"Could not follow code details in: {', '.join(unsupported)} "
+                    "(only file and dependency lists were collected)."
+                )
+            if unres_count:
+                print(
+                    f"{unres_count} dynamic or external part(s) could not be followed automatically."
+                )
+            return 0
         print(f"total_code_loc: {cov.get('total_code_loc', 0)}")
         print(f"by_tier: {cov.get('by_tier', {})}")
         for lang, info in sup.get("languages", {}).items():

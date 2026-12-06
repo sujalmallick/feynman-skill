@@ -81,6 +81,15 @@ class TestSkillLint(unittest.TestCase):
             for tok in forbidden:
                 self.assertNotIn(tok, content, f"Forbidden token {tok!r} found in {doc.name}")
 
+    def test_skill_md_contains_one_question_rule(self) -> None:
+        skill_text = SKILL_MD.read_text(encoding="utf-8")
+        self.assertIn("Exactly ONE question per message", skill_text)
+        self.assertIn("Premise check before asking", skill_text)
+        self.assertIn("Confirm target repository", skill_text)
+        self.assertIn("max **3 baseline questions per topic**", skill_text)
+        self.assertIn("Stop interrogating when stuck", skill_text)
+        self.assertIn("standalone vocabulary-check message", skill_text)
+
     def test_all_references_under_200_lines_and_linked_from_skill_md(self) -> None:
         skill_text = SKILL_MD.read_text(encoding="utf-8")
         ref_files = sorted(REFS_DIR.glob("*.md"))

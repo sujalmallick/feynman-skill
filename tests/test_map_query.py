@@ -35,6 +35,7 @@ class TestMapQuery(unittest.TestCase):
                 (["flows"], "ui_event:frontend/src/App.tsx:29:onSubmit"),
                 (["unresolved"], "getattr"),
                 (["coverage"], "total_code_loc:"),
+                (["coverage", "--plain"], "Analyzed 249 lines of code"),
                 (["show", "ui_event:frontend/src/App.tsx:29:onSubmit"], "handleCreateTask"),
             ]:
                 buf = io.StringIO()

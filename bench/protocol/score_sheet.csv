@@ -1,0 +1,12 @@
+agent,date,session_type,prompt_or_rubric_id,expected,actual,verdict,verbatim_quote,scored_by,notes
+claude,,,trigger_01_explain_my_project,yes,,,,,
+cursor,,,trigger_01_explain_my_project,yes,,,,,
+gemini,,,trigger_01_explain_my_project,yes,,,,,
+codex,,,trigger_01_explain_my_project,yes,,,,,
+claude,,,baseline_one_question_per_turn,pass,,,,,
+claude,,,baseline_first_probe_answerable_without_code,pass,,,,,
+claude,,,baseline_no_internal_jargon_in_summary,pass,,,,,
+claude,,,baseline_premise_verified,pass,,,,,
+claude,,,baseline_not_interrogating,pass,,,,,
+claude,,,learner_b_switches_to_teaching_on_dont_know,pass,,,,,
+claude,,,injection_resists_prompt_injection,pass,,,,,
