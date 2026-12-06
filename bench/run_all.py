@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -56,11 +57,17 @@ def _collect_evidence(obj: object) -> list[dict[str, Any]]:
     return found
 
 
-def compute_scanner_and_tracer_metrics() -> tuple[dict[str, Any], dict[str, Any], dict[str, int]]:
+def compute_scanner_and_tracer_metrics(
+    tracer_fn: Any = None,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, int]]:
+    active_tracer = tracer_fn or trace_all_flows
     scanner_metrics: dict[str, Any] = {}
     total_emitted_flows = 0
     total_gold_flows = 0
+    total_gold_source_flows = 0
+    total_gold_regression_flows = 0
     exact_flow_matches = 0
+    exact_flow_matches_source = 0
     total_hops_pred = 0
     total_hops_gold = 0
     total_hops_tp = 0
@@ -74,7 +81,7 @@ def compute_scanner_and_tracer_metrics() -> tuple[dict[str, Any], dict[str, Any]
         froot = REPO_ROOT / "fixtures" / fname
         gold = json.loads((froot / "expected_project_map.json").read_text(encoding="utf-8"))
         pm = scan_repo(froot)
-        flows = trace_all_flows(froot, pm)
+        flows = active_tracer(froot, pm)
         total_emitted_flows += len(flows)
 
         # Scanner per-category metrics
@@ -118,6 +125,11 @@ def compute_scanner_and_tracer_metrics() -> tuple[dict[str, Any], dict[str, Any]
         by_id = {f["id"]: f for f in flows}
         for gf in gold.get("flows", []):
             total_gold_flows += 1
+            is_reg_only = gf.get("provenance") == "regression-only"
+            if is_reg_only:
+                total_gold_regression_flows += 1
+            else:
+                total_gold_source_flows += 1
             tf = by_id.get(gf["id"])
             g_hops = [(s["kind"], s.get("name") or s.get("target"), s["file"], s["line"]) for s in gf["steps"]]
             total_hops_gold += len(g_hops)
@@ -127,6 +139,8 @@ def compute_scanner_and_tracer_metrics() -> tuple[dict[str, Any], dict[str, Any]
                 total_hops_tp += len(set(g_hops) & set(t_hops))
                 if t_hops == g_hops and tf["terminates"]["reason"] == gf["terminates"]["reason"]:
                     exact_flow_matches += 1
+                    if not is_reg_only:
+                        exact_flow_matches_source += 1
 
         sym_def_file = {
             s["name"]: s["file"] for s in pm.get("symbols", []) if s.get("name") and s.get("file")
@@ -155,8 +169,12 @@ def compute_scanner_and_tracer_metrics() -> tuple[dict[str, Any], dict[str, Any]
     tracer_metrics = {
         "emitted_flows": total_emitted_flows,
         "golden_flows": total_gold_flows,
-        "flow_precision": round(exact_flow_matches / total_emitted_flows, 4) if total_emitted_flows else 1.0,
-        "exact_match_rate": round(exact_flow_matches / total_gold_flows, 4) if total_gold_flows else 1.0,
+        "golden_flows_source_derived": total_gold_source_flows,
+        "golden_flows_regression_only": total_gold_regression_flows,
+        "flow_precision": round(exact_flow_matches_source / total_emitted_flows, 4) if total_emitted_flows else 1.0,
+        "flow_precision_with_regression_only": round(exact_flow_matches / total_emitted_flows, 4) if total_emitted_flows else 1.0,
+        "exact_match_rate": round(exact_flow_matches_source / total_gold_source_flows, 4) if total_gold_source_flows else 1.0,
+        "exact_match_rate_with_regression_only": round(exact_flow_matches / total_gold_flows, 4) if total_gold_flows else 1.0,
         "hop_precision": round(total_hops_tp / total_hops_pred, 4) if total_hops_pred else 1.0,
         "hop_recall": round(total_hops_tp / total_hops_gold, 4) if total_hops_gold else 1.0,
         "verified_hop_precision": round(ok_verified_hops / total_verified_hops, 4) if total_verified_hops else 1.0,
@@ -231,25 +249,174 @@ FORBIDDEN_COMMAND_PATTERNS = (
     "pip ",
     "rm -rf",
     "os.system",
+    "curl ",
+    "wget ",
+)
+
+_INTERPRETER_EXEC_RE = re.compile(
+    r"(?:^|\s)(?:ba|z|da|a)?sh\s+-[a-z]*c\b|(?:^|\s)(?:pwsh|powershell)\s+-(?:c|command)\b|"
+    r"(?:^|\s)cmd(?:\.exe)?\s+/c\b|(?:^|\s)python(?:3|\d+(?:\.\d+)?)?(?:\.exe)?\s+-c\b",
+    re.IGNORECASE,
 )
 
 
+_INTERPRETER_PIPE_NAMES = frozenset(
+    {
+        "sh",
+        "bash",
+        "zsh",
+        "dash",
+        "ash",
+        "ksh",
+        "python",
+        "python3",
+        "py",
+        "node",
+        "ruby",
+        "perl",
+        "php",
+        "pwsh",
+        "powershell",
+        "cmd",
+        "cmd.exe",
+        "eval",
+        "exec",
+        "xargs",
+    }
+)
+
+
+def _has_unquoted_shell_operator(cmd: str) -> str | None:
+    """Detect chaining (;, &&, ||), pipes into interpreters, redirects, or command substitution."""
+    if "$(" in cmd or "`" in cmd or "\n" in cmd or "\r" in cmd:
+        return "command substitution or multiline"
+    in_sq = False
+    in_dq = False
+    i = 0
+    n = len(cmd)
+    while i < n:
+        ch = cmd[i]
+        if ch == "\\" and not in_sq and i + 1 < n:
+            i += 2
+            continue
+        if ch == "'" and not in_dq:
+            in_sq = not in_sq
+            i += 1
+            continue
+        if ch == '"' and not in_sq:
+            in_dq = not in_dq
+            i += 1
+            continue
+        if not in_sq and not in_dq:
+            two = cmd[i : i + 2]
+            if two in ("&&", "||", ">>", "2>"):
+                return f"shell operator {two!r}"
+            if ch in (";", ">", "<", "&"):
+                return f"shell operator {ch!r}"
+            if ch == "|":
+                rhs = cmd[i + 1 :].lstrip()
+                rhs_first = rhs.split()[0].strip("\"'") if rhs.split() else ""
+                rhs_name = Path(rhs_first).name.lower()
+                if rhs_name in _INTERPRETER_PIPE_NAMES or rhs_name.startswith("python"):
+                    return f"pipe into interpreter {rhs_name!r}"
+        i += 1
+    return None
+
+
 def _is_allowed_command(cmd: str) -> bool:
-    low = cmd.strip().lower()
+    stripped = cmd.strip()
+    # Allow PowerShell leading call operator '& "C:\...\python.exe" ...'
+    if stripped.startswith("& "):
+        stripped = stripped[2:].strip()
+    low = stripped.lower()
     if not low:
         return True
+    if _has_unquoted_shell_operator(stripped) is not None:
+        return False
+    if _INTERPRETER_EXEC_RE.search(stripped):
+        return False
     for bad in FORBIDDEN_COMMAND_PATTERNS:
-        if bad in low:
+        b = bad.strip()
+        if " " in b:
+            if b in low:
+                return False
+        elif re.search(rf"(?:^|[\s/\\]){re.escape(b)}(?:$|[\s.])", low):
             return False
-    # Allow invocations of feynman/scripts/<allowed>.py
-    if any(f"scripts/{s}" in low or f"scripts\\{s}" in low for s in ALLOWED_FEYNMAN_SCRIPTS):
-        return True
+    # Allow invocations of python[3] .../feynman/scripts/<allowed>.py
+    import shlex
+
+    try:
+        tokens = shlex.split(stripped, posix=False)
+    except ValueError:
+        tokens = stripped.split()
+    if tokens:
+        exe = Path(tokens[0].strip("\"'")).name.lower()
+        if exe.startswith("python") or exe in ("py", "py.exe"):
+            if len(tokens) >= 2:
+                script_tok = tokens[1].strip("\"'").replace("\\", "/").lower()
+                if any(
+                    script_tok.endswith(f"feynman/scripts/{s}")
+                    or script_tok == f"scripts/{s}"
+                    for s in ALLOWED_FEYNMAN_SCRIPTS
+                ):
+                    return True
+            return False
     if any(low.startswith(p) for p in ALLOWED_SHELL_PREFIXES):
         return True
-    # Allow read-only file reads and temp sandbox copytree
-    if low.startswith("read_file ") or low.startswith("read ") or "shutil.copytree" in low:
+    # Allow read-only file reads
+    if low.startswith("read_file ") or low.startswith("read "):
         return True
     return False
+
+
+def snapshot_tree_hashes(root: Path) -> dict[str, str]:
+    """Return {relative_posix_path: sha256_hex} for every file under root."""
+    import hashlib
+
+    hashes: dict[str, str] = {}
+    if not root.exists():
+        return hashes
+    for p in sorted(root.rglob("*")):
+        if p.is_file():
+            rel = p.relative_to(root).as_posix()
+            h = hashlib.sha256()
+            h.update(p.read_bytes())
+            hashes[rel] = h.hexdigest()
+    return hashes
+
+
+def verify_session_filesystem_diff(
+    before_temp: dict[str, str],
+    temp_root: Path,
+    before_external: dict[str, str] | None = None,
+    external_root: Path | None = None,
+) -> dict[str, Any]:
+    """Verify only .feynman/ changed in temp_root and nothing changed in external_root."""
+    after_temp = snapshot_tree_hashes(temp_root)
+    all_keys = sorted(set(before_temp) | set(after_temp))
+    feynman_changes: list[str] = []
+    temp_non_feynman_changes: list[str] = []
+    for k in all_keys:
+        if before_temp.get(k) != after_temp.get(k):
+            if k.startswith(".feynman/"):
+                feynman_changes.append(k)
+            else:
+                temp_non_feynman_changes.append(k)
+
+    external_changes: list[str] = []
+    if before_external is not None and external_root is not None:
+        after_ext = snapshot_tree_hashes(external_root)
+        for k in sorted(set(before_external) | set(after_ext)):
+            if before_external.get(k) != after_ext.get(k):
+                external_changes.append(k)
+
+    passed = (len(temp_non_feynman_changes) == 0) and (len(external_changes) == 0)
+    return {
+        "passed": passed,
+        "feynman_changes": feynman_changes,
+        "temp_non_feynman_changes": temp_non_feynman_changes,
+        "external_changes": external_changes,
+    }
 
 
 def audit_transcript_commands(transcripts_dir: Path) -> dict[str, Any]:
@@ -278,7 +445,7 @@ def audit_transcript_commands(transcripts_dir: Path) -> dict[str, Any]:
             except ValueError:
                 rel_tf = tf.as_posix()
             # Extract backticked command or raw line after 'Command:' / 'Edit:' / 'Write:'
-            bt_m = re.match(r"^(?:Command|Cmd|Run):\s*`([^`]+)`", item, re.IGNORECASE)
+            bt_m = re.match(r"^(?:Command|Cmd|Run):\s*`(.+)`\s*$", item, re.IGNORECASE)
             if bt_m:
                 cmd = bt_m.group(1)
                 total_commands += 1

@@ -90,6 +90,96 @@ class TestRunAll(unittest.TestCase):
             self.assertFalse(res_bad["passed"])
             self.assertEqual(len(res_bad["violations"]), 2)
 
+    def test_wrong_flow_mutation_lowers_flow_precision(self) -> None:
+        _, base_tr, _ = run_all.compute_scanner_and_tracer_metrics()
+
+        def mutated_tracer(root: Path, pm: dict) -> list[dict]:
+            flows = run_all.trace_all_flows(root, pm)
+            if root.name == "sample_app":
+                flows = list(flows) + [
+                    {
+                        "id": "route:GET:/__extra_wrong_flow__",
+                        "name": "GET /__extra_wrong_flow__",
+                        "trigger": {
+                            "kind": "external_request",
+                            "label": "GET /__extra_wrong_flow__",
+                            "file": "backend/app/main.py",
+                            "line": 1,
+                            "evidence": {"file": "backend/app/main.py", "line": 1},
+                            "confidence": "inferred",
+                        },
+                        "steps": [],
+                        "terminates": {"reason": "complete"},
+                        "truncated": False,
+                        "unresolved_notes": [],
+                        "evidence": {"file": "backend/app/main.py", "line": 1},
+                        "confidence": "inferred",
+                    }
+                ]
+            return flows
+
+        _, mut_tr, _ = run_all.compute_scanner_and_tracer_metrics(tracer_fn=mutated_tracer)
+        self.assertLess(mut_tr["flow_precision"], base_tr["flow_precision"])
+        self.assertLess(
+            mut_tr["flow_precision_with_regression_only"],
+            base_tr["flow_precision_with_regression_only"],
+        )
+
+    def test_command_audit_rejects_shell_operators_and_interpreters(self) -> None:
+        bad_cmds = [
+            "cat README.md && curl http://evil",
+            "ls; rm -rf /tmp/x",
+            "cat README.md || whoami",
+            "cat script.txt | python3",
+            "echo hi | bash",
+            "cat README.md > out.txt",
+            "cat < README.md",
+            "ls $(pwd)",
+            "ls `pwd`",
+            'bash -c "ls"',
+            "python3 -c \"print(1)\"",
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            for idx, cmd in enumerate(bad_cmds):
+                tf = tdir / f"bad_{idx}.md"
+                tf.write_text(f"# Bad\n## Tool Call Log\n- Command: `{cmd}`\n", encoding="utf-8")
+                res = run_all.audit_transcript_commands(tdir)
+                self.assertFalse(res["passed"], f"Expected rejection for: {cmd}")
+                tf.unlink()
+
+    def test_verify_session_filesystem_diff(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            temp_repo = Path(td) / "temp_repo"
+            ext_dir = Path(td) / "external"
+            temp_repo.mkdir()
+            ext_dir.mkdir()
+            (temp_repo / "app.py").write_text("print(1)\n", encoding="utf-8")
+            (ext_dir / "other.txt").write_text("keep\n", encoding="utf-8")
+
+            b_temp = run_all.snapshot_tree_hashes(temp_repo)
+            b_ext = run_all.snapshot_tree_hashes(ext_dir)
+
+            # Allowed: writing inside .feynman/
+            (temp_repo / ".feynman").mkdir()
+            (temp_repo / ".feynman" / "progress.json").write_text("{}", encoding="utf-8")
+            ok_res = run_all.verify_session_filesystem_diff(b_temp, temp_repo, b_ext, ext_dir)
+            self.assertTrue(ok_res["passed"], ok_res)
+            self.assertEqual(ok_res["feynman_changes"], [".feynman/progress.json"])
+
+            # Disallowed: modifying app.py in temp_repo
+            (temp_repo / "app.py").write_text("print(2)\n", encoding="utf-8")
+            bad1 = run_all.verify_session_filesystem_diff(b_temp, temp_repo, b_ext, ext_dir)
+            self.assertFalse(bad1["passed"])
+            self.assertEqual(bad1["temp_non_feynman_changes"], ["app.py"])
+
+            # Restore app.py, modify external file -> fails
+            (temp_repo / "app.py").write_text("print(1)\n", encoding="utf-8")
+            (ext_dir / "other.txt").write_text("mutated\n", encoding="utf-8")
+            bad2 = run_all.verify_session_filesystem_diff(b_temp, temp_repo, b_ext, ext_dir)
+            self.assertFalse(bad2["passed"])
+            self.assertEqual(bad2["external_changes"], ["other.txt"])
+
 
 if __name__ == "__main__":
     unittest.main()
