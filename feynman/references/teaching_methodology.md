@@ -15,8 +15,8 @@ When the user selects **Guided Walkthrough** (or says they have no idea / want a
 
 ## The Five-Step Teaching Loop (One Concept at a Time)
 1. **Fundamental Concept**: Explain *why* the concept exists in plain language (2-4 sentences).
-2. **Where It Lives in Their Code**: Cite exact `path:line` verified via `verify_claim.py`. Never invent symbols or routes.
-3. **Execution Flow Context**: Show how this piece participates in a real end-to-end flow from `map_query.py show <flow_id>`.
+2. **Where It Lives in Their Code (Table)**: Present a Markdown table (`| Component / Endpoint | File (path:line) | Role / Guardrail |`) with every `path:line` verified via `verify_claim.py`. Never invent symbols or routes.
+3. **Execution Flow Context (Diagram + Sequence)**: Show a **Mermaid `flowchart`** built from `map_query.py` (`-->` verified, `-. inferred .->` inferred) and walk through the exact execution sequence step by step.
 4. **Analogy**: Give one concrete, everyday analogy that maps cleanly to the code's mechanism.
 5. **Check Question (Teach-Back)**: Ask the user to explain the behavior or predict an outcome in their own words before moving on.
 
