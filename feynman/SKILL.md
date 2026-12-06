@@ -59,10 +59,11 @@ Resolve `<skill_dir>` as the directory containing this `SKILL.md` file. Refer to
 
 ### Phase 3: Guided Walkthrough OR Knowledge Check
 * **If Guided Walkthrough** (user chose it or said *"I have no idea"* / *"explain first"*):
-  1. Query all routes, models, and flows (`map_query.py routes`, `map_query.py models`, `map_query.py flows`), and inspect any key orchestration/graph/config files so **all** major parts (frontend pages, API routes, services/AI nodes, database engine & models, auth/workers) are included—not just one flow.
-  2. **MANDATORY Markdown Table** (do not replace with bullet lists): output a Markdown table with columns `| Part / Layer | Key Files (path:line) | Tech / Nodes / DB | What It Does |` covering every major part, followed by a **Mermaid Flow-of-Execution Diagram** ([references/architecture_and_diagrams.md](./references/architecture_and_diagrams.md)), verifying every `path:line` with `verify_claim.py`.
-  3. Walk through the primary execution flows in sequence.
-  4. **Mandatory closing:** Tell the user you will now ask questions one at a time to check their strengths and weaknesses across these parts, build a **Strengths & Weaknesses Report**, and then explain any weak areas together—then ask **1** opening question.
+  1. Query all routes, models, and flows (`map_query.py routes`, `map_query.py models`, `map_query.py flows`), and inspect any key orchestration/graph/config/security files so **all** major parts (frontend pages, API routes, services/AI nodes, database engine & models, auth/security/workers) are included—not just one flow.
+  2. Start with **What It Does & Problem It Solves** (2–3 plain-English sentences grounded in the repo).
+  3. **MANDATORY Markdown Table** (do not replace with bullet lists): output `| Part / Layer | Key Files (path:line) | Tech / Nodes / DB | What It Does |` covering every major part, followed by a **Mermaid Flow-of-Execution Diagram** ([references/architecture_and_diagrams.md](./references/architecture_and_diagrams.md)) and a **Security & Access Control** summary (auth, roles/permissions, guardrails, key/secret handling, and observed gaps with `path:line` citations), verifying every `path:line` with `verify_claim.py`.
+  4. Walk through the primary execution flows in sequence.
+  5. **Mandatory closing:** Tell the user you will now ask questions one at a time to check their strengths and weaknesses across these parts, build a **Strengths & Weaknesses Report**, and then explain any weak areas together—then ask **1** opening question.
 * **If Knowledge Check**, follow [references/assessment_rules.md](./references/assessment_rules.md):
 1. Ask **one question per message** (max **3 baseline questions per topic**). Start each topic with a probe answerable **without reading code** (e.g., *"What do you think happens when you click Add?"*), then move one level up or down based on the answer.
 2. **Stop interrogating when stuck**: After two "I don't know" or very weak answers on a topic, stop asking, teach that concept with a small analogy and a first-level hint, score it low, and move on.
