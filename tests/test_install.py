@@ -67,7 +67,7 @@ class TestInstall(unittest.TestCase):
             )
             self.assertTrue(ok, msg)
             self.assertTrue(
-                (fake_home / ".gemini" / "antigravity" / "skills" / "feynman" / "SKILL.md").is_file()
+                (fake_home / ".gemini" / "config" / "skills" / "feynman" / "SKILL.md").is_file()
             )
 
     def test_refuses_path_escape_outside_project(self) -> None:

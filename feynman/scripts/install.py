@@ -21,8 +21,8 @@ SKILL_SOURCE = Path(__file__).resolve().parent.parent
 AGENT_PATHS = {
     "antigravity": {
         "project": ".agents/skills/feynman",
-        "user": "~/.gemini/antigravity/skills/feynman",
-        "invoke": "Ask naturally (e.g. 'explain my project') or select skill feynman",
+        "user": "~/.gemini/config/skills/feynman",
+        "invoke": "Ask naturally (e.g. 'explain my project') or run /feynman in Antigravity",
     },
     "claude": {
         "project": ".claude/skills/feynman",

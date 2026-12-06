@@ -50,12 +50,12 @@ Clone this repository and run the installer once:
 python3 feynman/scripts/install.py --agent antigravity --scope user
 
 # Or install into a single project
-python3 feynman/scripts/install.py --agent all --scope project --project /path/to/your-repo
+python3 feynman/scripts/install.py --agent all --scope project --project-root /path/to/your-repo
 ```
 
 ### 2. Start Learning in Chat
 
-Open any codebase in your agent and ask naturally:
+Open any codebase in your agent, start a new conversation, and type `/feynman` (or ask naturally):
 
 - *"Help me understand this codebase using FEYNMAN."*
 - *"Walk me through what happens when a user submits a form and how it saves to the database."*
