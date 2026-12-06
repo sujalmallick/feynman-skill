@@ -95,6 +95,28 @@ python3 feynman/scripts/install.py --agent all --scope project
 
 ---
 
+## How to Use
+
+1. **Install into your agent** (user-wide or inside a project):
+   ```bash
+   python3 feynman/scripts/install.py --agent antigravity --scope user
+   # or: --agent claude|cursor|codex|gemini|all --scope project --project /path/to/repo
+   ```
+2. **Start a tutoring session in chat** on any codebase by asking naturally:
+   - `"Help me understand this codebase using FEYNMAN."`
+   - `"Walk me through what happens when a user submits a task and how it saves to the database."`
+   - `"Quiz me on the backend API and database layer in this repo."`
+3. **Optional direct CLI workflow** (all scripts are Python 3.10+ stdlib-only):
+   ```bash
+   python3 feynman/scripts/scan.py --root path/to/repo --out path/to/repo/.feynman/project_map.json
+   python3 feynman/scripts/trace_flows.py --root path/to/repo --map path/to/repo/.feynman/project_map.json --out path/to/repo/.feynman/project_map.json
+   python3 feynman/scripts/map_query.py --map path/to/repo/.feynman/project_map.json coverage --plain
+   python3 feynman/scripts/verify_claim.py --root path/to/repo --claim "backend/app/services/task_service.py:14"
+   python3 feynman/scripts/progress.py --file path/to/repo/.feynman/progress.json show
+   ```
+
+---
+
 ## Repository Layout
 
 ```text
