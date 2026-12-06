@@ -1,10 +1,10 @@
 # Manual Discovery Fallback (No Python Interpreter)
 
-Use this procedure **only** when `python3`, `python`, and `py -3` are all unavailable on the host machine.
+Use this procedure **only** when `python3`, `python`, `py -3`, and Windows `%LOCALAPPDATA%\Programs\Python\Python3*\python.exe` are all unavailable on the host machine.
 
 ## Mandatory Disclosure & Confidence Rule
-1. Tell the user immediately: *"No Python 3.10+ interpreter is available, so I am running manual grep/read discovery. Every fact in this session is tagged `inferred` (never `verified`) and may miss cross-file indirection."*
-2. Never tag any fact `verified` in manual mode.
+1. Tell the user in plain language (no internal confidence labels): *"No Python 3.10+ interpreter was found, so I am reading files directly instead of running the static scanner. Findings may miss cross-file wiring until we inspect those files together."*
+2. Internally, never treat manually discovered facts as `verified` (record them as `inferred` or `uncertain`).
 
 ## Step-by-Step Manual Procedure
 1. **Exclusions**: Skip `.git`, `node_modules`, `venv`, `.venv`, `dist`, `build`, `__pycache__`, `.claude`, `.cursor`, `.agents`, `.codex`, `.gemini`, `.feynman`.
