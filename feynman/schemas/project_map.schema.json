@@ -466,7 +466,8 @@
             "items": { "type": "string" }
           },
           "evidence": { "$ref": "#/$defs/evidence" },
-          "confidence": { "$ref": "#/$defs/confidence" }
+          "confidence": { "$ref": "#/$defs/confidence" },
+          "provenance": { "type": "string", "enum": ["source-derived", "regression-only"] }
         }
       }
     },

@@ -7,15 +7,23 @@
   "support": {
     "coverage": {
       "total_code_loc": 76,
-      "by_tier": { "tier_1": 0.0, "tier_2": 0.0, "tier_3": 1.0 },
-      "by_language": { "python": 1.0 }
+      "by_tier": {
+        "tier_1": 0.0,
+        "tier_2": 0.0,
+        "tier_3": 1.0
+      },
+      "by_language": {
+        "python": 1.0
+      }
     },
     "languages": {
       "python": {
         "files": 4,
         "loc": 76,
         "tier": 3,
-        "adapters_used": ["fastapi_sqlalchemy"],
+        "adapters_used": [
+          "fastapi_sqlalchemy"
+        ],
         "not_analyzed": []
       }
     }
@@ -27,7 +35,10 @@
         "name": "python",
         "version": null,
         "files_count": 4,
-        "evidence": { "file": "app/db.py", "line": 1 },
+        "evidence": {
+          "file": "app/db.py",
+          "line": 1
+        },
         "confidence": "verified"
       }
     ],
@@ -36,14 +47,20 @@
         "name": "fastapi",
         "version": "0.115.0",
         "role": "backend",
-        "evidence": { "file": "requirements.txt", "line": 1 },
+        "evidence": {
+          "file": "requirements.txt",
+          "line": 1
+        },
         "confidence": "verified"
       },
       {
         "name": "sqlalchemy",
         "version": "2.0.35",
         "role": "orm",
-        "evidence": { "file": "requirements.txt", "line": 2 },
+        "evidence": {
+          "file": "requirements.txt",
+          "line": 2
+        },
         "confidence": "verified"
       }
     ],
@@ -51,7 +68,10 @@
       {
         "name": "pip",
         "manifest_file": "requirements.txt",
-        "evidence": { "file": "requirements.txt", "line": 1 },
+        "evidence": {
+          "file": "requirements.txt",
+          "line": 1
+        },
         "confidence": "verified"
       }
     ]
@@ -61,7 +81,10 @@
       "kind": "backend",
       "path": "app/main.py",
       "symbol": "app",
-      "evidence": { "file": "app/main.py", "line": 7 },
+      "evidence": {
+        "file": "app/main.py",
+        "line": 7
+      },
       "confidence": "verified"
     }
   ],
@@ -72,7 +95,10 @@
       "loc": 17,
       "sha256": "5d450a1f1326dab1fe0fc9c803565e141b15c6d369d357942fec35f2612d4a4b",
       "line_ending": "LF",
-      "evidence": { "file": "app/db.py", "line": 1 },
+      "evidence": {
+        "file": "app/db.py",
+        "line": 1
+      },
       "confidence": "verified"
     },
     {
@@ -81,7 +107,10 @@
       "loc": 20,
       "sha256": "918126bdd866277bbaffad66cdbe37558cfd4b3ecfe07fdc42d2c95b8aea9ee0",
       "line_ending": "LF",
-      "evidence": { "file": "app/main.py", "line": 1 },
+      "evidence": {
+        "file": "app/main.py",
+        "line": 1
+      },
       "confidence": "verified"
     },
     {
@@ -90,7 +119,10 @@
       "loc": 11,
       "sha256": "5be952d5736a5c82ea250f6b6ce25c122d7417502ece68308298a862df17e58d",
       "line_ending": "LF",
-      "evidence": { "file": "app/models.py", "line": 1 },
+      "evidence": {
+        "file": "app/models.py",
+        "line": 1
+      },
       "confidence": "verified"
     },
     {
@@ -99,7 +131,10 @@
       "loc": 28,
       "sha256": "14bd93caaf2f83067bd0312bafaef76576ebf5b5a3a3b877d5c748e56ea4ecbc",
       "line_ending": "LF",
-      "evidence": { "file": "app/routers/items.py", "line": 1 },
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 1
+      },
       "confidence": "verified"
     },
     {
@@ -108,7 +143,10 @@
       "loc": 2,
       "sha256": "ef37a099142d3abf3acc333423ff934d154ae720b8b3604dbc294b9ea61cfcea",
       "line_ending": "LF",
-      "evidence": { "file": "requirements.txt", "line": 1 },
+      "evidence": {
+        "file": "requirements.txt",
+        "line": 1
+      },
       "confidence": "verified"
     }
   ],
@@ -120,7 +158,10 @@
       "line_start": 8,
       "line_end": 9,
       "enclosing_symbol": null,
-      "evidence": { "file": "app/db.py", "line": 8 },
+      "evidence": {
+        "file": "app/db.py",
+        "line": 8
+      },
       "confidence": "verified"
     },
     {
@@ -130,7 +171,10 @@
       "line_start": 12,
       "line_end": 17,
       "enclosing_symbol": null,
-      "evidence": { "file": "app/db.py", "line": 12 },
+      "evidence": {
+        "file": "app/db.py",
+        "line": 12
+      },
       "confidence": "verified"
     },
     {
@@ -140,7 +184,10 @@
       "line_start": 13,
       "line_end": 15,
       "enclosing_symbol": null,
-      "evidence": { "file": "app/main.py", "line": 14 },
+      "evidence": {
+        "file": "app/main.py",
+        "line": 14
+      },
       "confidence": "verified"
     },
     {
@@ -150,7 +197,10 @@
       "line_start": 18,
       "line_end": 20,
       "enclosing_symbol": null,
-      "evidence": { "file": "app/main.py", "line": 19 },
+      "evidence": {
+        "file": "app/main.py",
+        "line": 19
+      },
       "confidence": "verified"
     },
     {
@@ -160,7 +210,10 @@
       "line_start": 7,
       "line_end": 11,
       "enclosing_symbol": null,
-      "evidence": { "file": "app/models.py", "line": 7 },
+      "evidence": {
+        "file": "app/models.py",
+        "line": 7
+      },
       "confidence": "verified"
     },
     {
@@ -170,7 +223,10 @@
       "line_start": 12,
       "line_end": 17,
       "enclosing_symbol": null,
-      "evidence": { "file": "app/routers/items.py", "line": 12 },
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 12
+      },
       "confidence": "verified"
     },
     {
@@ -180,7 +236,10 @@
       "line_start": 19,
       "line_end": 22,
       "enclosing_symbol": null,
-      "evidence": { "file": "app/routers/items.py", "line": 21 },
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 21
+      },
       "confidence": "verified"
     },
     {
@@ -190,7 +249,10 @@
       "line_start": 25,
       "line_end": 28,
       "enclosing_symbol": null,
-      "evidence": { "file": "app/routers/items.py", "line": 26 },
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 26
+      },
       "confidence": "verified"
     }
   ],
@@ -203,7 +265,10 @@
       "line": 13,
       "router_prefix": null,
       "dependencies": [],
-      "evidence": { "file": "app/main.py", "line": 13 },
+      "evidence": {
+        "file": "app/main.py",
+        "line": 13
+      },
       "confidence": "verified"
     },
     {
@@ -214,7 +279,10 @@
       "line": 18,
       "router_prefix": null,
       "dependencies": [],
-      "evidence": { "file": "app/main.py", "line": 18 },
+      "evidence": {
+        "file": "app/main.py",
+        "line": 18
+      },
       "confidence": "verified"
     },
     {
@@ -224,8 +292,13 @@
       "file": "app/routers/items.py",
       "line": 19,
       "router_prefix": "/api/v2/items",
-      "dependencies": ["get_db"],
-      "evidence": { "file": "app/routers/items.py", "line": 19 },
+      "dependencies": [
+        "get_db"
+      ],
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 19
+      },
       "confidence": "inferred"
     },
     {
@@ -235,8 +308,13 @@
       "file": "app/routers/items.py",
       "line": 25,
       "router_prefix": "/api/v2/items",
-      "dependencies": ["get_db"],
-      "evidence": { "file": "app/routers/items.py", "line": 25 },
+      "dependencies": [
+        "get_db"
+      ],
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 25
+      },
       "confidence": "inferred"
     },
     {
@@ -246,8 +324,13 @@
       "file": "app/routers/items.py",
       "line": 25,
       "router_prefix": "/api/v2/items",
-      "dependencies": ["get_db"],
-      "evidence": { "file": "app/routers/items.py", "line": 25 },
+      "dependencies": [
+        "get_db"
+      ],
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 25
+      },
       "confidence": "inferred"
     }
   ],
@@ -258,13 +341,28 @@
       "name": "Item",
       "table": "items",
       "fields": [
-        { "name": "id", "type": "Integer", "primary_key": true, "nullable": false, "foreign_key": null },
-        { "name": "name", "type": "String", "primary_key": false, "nullable": false, "foreign_key": null }
+        {
+          "name": "id",
+          "type": "Integer",
+          "primary_key": true,
+          "nullable": false,
+          "foreign_key": null
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "primary_key": false,
+          "nullable": false,
+          "foreign_key": null
+        }
       ],
       "relations": [],
       "file": "app/models.py",
       "line": 7,
-      "evidence": { "file": "app/models.py", "line": 7 },
+      "evidence": {
+        "file": "app/models.py",
+        "line": 7
+      },
       "confidence": "verified"
     }
   ],
@@ -275,7 +373,10 @@
       "file": "app/routers/items.py",
       "line": 22,
       "enclosing_symbol": "list_items",
-      "evidence": { "file": "app/routers/items.py", "line": 22 },
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 22
+      },
       "confidence": "verified"
     },
     {
@@ -284,7 +385,10 @@
       "file": "app/routers/items.py",
       "line": 27,
       "enclosing_symbol": "batch_items",
-      "evidence": { "file": "app/routers/items.py", "line": 27 },
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 27
+      },
       "confidence": "verified"
     }
   ],
@@ -298,7 +402,10 @@
         "label": "GET /status",
         "file": "app/main.py",
         "line": 13,
-        "evidence": { "file": "app/main.py", "line": 13 },
+        "evidence": {
+          "file": "app/main.py",
+          "line": 13
+        },
         "confidence": "verified"
       },
       "steps": [
@@ -312,7 +419,10 @@
           "line": 13,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "app/main.py", "line": 13 },
+          "evidence": {
+            "file": "app/main.py",
+            "line": 13
+          },
           "confidence": "verified"
         },
         {
@@ -325,14 +435,22 @@
           "line": 14,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "app/main.py", "line": 14 },
+          "evidence": {
+            "file": "app/main.py",
+            "line": 14
+          },
           "confidence": "verified"
         }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "app/main.py", "line": 13 },
+      "evidence": {
+        "file": "app/main.py",
+        "line": 13
+      },
       "confidence": "verified"
     },
     {
@@ -343,7 +461,10 @@
         "label": "GET /api/v2/items/",
         "file": "app/routers/items.py",
         "line": 19,
-        "evidence": { "file": "app/routers/items.py", "line": 19 },
+        "evidence": {
+          "file": "app/routers/items.py",
+          "line": 19
+        },
         "confidence": "inferred"
       },
       "steps": [
@@ -357,7 +478,10 @@
           "line": 19,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 19 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 19
+          },
           "confidence": "inferred"
         },
         {
@@ -370,7 +494,10 @@
           "line": 21,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 21 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 21
+          },
           "confidence": "inferred"
         },
         {
@@ -383,7 +510,10 @@
           "line": 21,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 21 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 21
+          },
           "confidence": "verified"
         },
         {
@@ -396,14 +526,22 @@
           "line": 22,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 22 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 22
+          },
           "confidence": "verified"
         }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "app/routers/items.py", "line": 19 },
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 19
+      },
       "confidence": "inferred"
     },
     {
@@ -414,7 +552,10 @@
         "label": "GET /api/v2/items/batch",
         "file": "app/routers/items.py",
         "line": 25,
-        "evidence": { "file": "app/routers/items.py", "line": 25 },
+        "evidence": {
+          "file": "app/routers/items.py",
+          "line": 25
+        },
         "confidence": "inferred"
       },
       "steps": [
@@ -428,7 +569,10 @@
           "line": 25,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 25 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 25
+          },
           "confidence": "inferred"
         },
         {
@@ -441,7 +585,10 @@
           "line": 26,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 26 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 26
+          },
           "confidence": "inferred"
         },
         {
@@ -454,7 +601,10 @@
           "line": 26,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 26 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 26
+          },
           "confidence": "verified"
         },
         {
@@ -467,14 +617,22 @@
           "line": 27,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 27 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 27
+          },
           "confidence": "verified"
         }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "app/routers/items.py", "line": 25 },
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 25
+      },
       "confidence": "inferred"
     },
     {
@@ -485,7 +643,10 @@
         "label": "POST /api/v2/items/batch",
         "file": "app/routers/items.py",
         "line": 25,
-        "evidence": { "file": "app/routers/items.py", "line": 25 },
+        "evidence": {
+          "file": "app/routers/items.py",
+          "line": 25
+        },
         "confidence": "inferred"
       },
       "steps": [
@@ -499,7 +660,10 @@
           "line": 25,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 25 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 25
+          },
           "confidence": "inferred"
         },
         {
@@ -512,7 +676,10 @@
           "line": 26,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 26 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 26
+          },
           "confidence": "inferred"
         },
         {
@@ -525,7 +692,10 @@
           "line": 26,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 26 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 26
+          },
           "confidence": "verified"
         },
         {
@@ -538,14 +708,22 @@
           "line": 27,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "app/routers/items.py", "line": 27 },
+          "evidence": {
+            "file": "app/routers/items.py",
+            "line": 27
+          },
           "confidence": "verified"
         }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "app/routers/items.py", "line": 25 },
+      "evidence": {
+        "file": "app/routers/items.py",
+        "line": 25
+      },
       "confidence": "inferred"
     },
     {
@@ -556,18 +734,57 @@
         "label": "POST /echo",
         "file": "app/main.py",
         "line": 18,
-        "evidence": { "file": "app/main.py", "line": 18 },
+        "evidence": {
+          "file": "app/main.py",
+          "line": 18
+        },
         "confidence": "verified"
       },
       "steps": [
-        { "step_number": 1, "kind": "route", "name": "POST /echo", "summary": "FastAPI route POST /echo", "target": "post_echo", "file": "app/main.py", "line": 18, "order_basis": "framework_lifecycle", "conditional": false, "evidence": { "file": "app/main.py", "line": 18 }, "confidence": "verified" },
-        { "step_number": 2, "kind": "handler", "name": "post_echo", "summary": "Handler post_echo", "target": "post_echo", "file": "app/main.py", "line": 19, "order_basis": "source_order", "conditional": false, "evidence": { "file": "app/main.py", "line": 19 }, "confidence": "verified" }
+        {
+          "step_number": 1,
+          "kind": "route",
+          "name": "POST /echo",
+          "summary": "FastAPI route POST /echo",
+          "target": "post_echo",
+          "file": "app/main.py",
+          "line": 18,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": {
+            "file": "app/main.py",
+            "line": 18
+          },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 2,
+          "kind": "handler",
+          "name": "post_echo",
+          "summary": "Handler post_echo",
+          "target": "post_echo",
+          "file": "app/main.py",
+          "line": 19,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": {
+            "file": "app/main.py",
+            "line": 19
+          },
+          "confidence": "verified"
+        }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "app/main.py", "line": 18 },
-      "confidence": "verified"
+      "evidence": {
+        "file": "app/main.py",
+        "line": 18
+      },
+      "confidence": "verified",
+      "provenance": "regression-only"
     }
   ],
   "unresolved": []

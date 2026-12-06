@@ -7,22 +7,33 @@
   "support": {
     "coverage": {
       "total_code_loc": 81,
-      "by_tier": { "tier_1": 0.0, "tier_2": 0.0, "tier_3": 1.0 },
-      "by_language": { "javascript": 0.7778, "python": 0.2222 }
+      "by_tier": {
+        "tier_1": 0.0,
+        "tier_2": 0.0,
+        "tier_3": 1.0
+      },
+      "by_language": {
+        "javascript": 0.7778,
+        "python": 0.2222
+      }
     },
     "languages": {
       "javascript": {
         "files": 4,
         "loc": 63,
         "tier": 3,
-        "adapters_used": ["react_vite"],
+        "adapters_used": [
+          "react_vite"
+        ],
         "not_analyzed": []
       },
       "python": {
         "files": 1,
         "loc": 18,
         "tier": 3,
-        "adapters_used": ["fastapi_sqlalchemy"],
+        "adapters_used": [
+          "fastapi_sqlalchemy"
+        ],
         "not_analyzed": []
       }
     }
@@ -34,14 +45,20 @@
         "name": "javascript",
         "version": null,
         "files_count": 4,
-        "evidence": { "file": "src/api/client.js", "line": 1 },
+        "evidence": {
+          "file": "src/api/client.js",
+          "line": 1
+        },
         "confidence": "verified"
       },
       {
         "name": "python",
         "version": null,
         "files_count": 1,
-        "evidence": { "file": "backend/main.py", "line": 1 },
+        "evidence": {
+          "file": "backend/main.py",
+          "line": 1
+        },
         "confidence": "verified"
       }
     ],
@@ -50,21 +67,30 @@
         "name": "axios",
         "version": "^1.7.2",
         "role": "other",
-        "evidence": { "file": "package.json", "line": 7 },
+        "evidence": {
+          "file": "package.json",
+          "line": 7
+        },
         "confidence": "verified"
       },
       {
         "name": "react",
         "version": "^18.3.1",
         "role": "frontend",
-        "evidence": { "file": "package.json", "line": 8 },
+        "evidence": {
+          "file": "package.json",
+          "line": 8
+        },
         "confidence": "verified"
       },
       {
         "name": "vite",
         "version": "^5.4.1",
         "role": "build",
-        "evidence": { "file": "package.json", "line": 12 },
+        "evidence": {
+          "file": "package.json",
+          "line": 12
+        },
         "confidence": "verified"
       }
     ],
@@ -72,7 +98,10 @@
       {
         "name": "npm",
         "manifest_file": "package.json",
-        "evidence": { "file": "package.json", "line": 1 },
+        "evidence": {
+          "file": "package.json",
+          "line": 1
+        },
         "confidence": "verified"
       }
     ]
@@ -82,7 +111,10 @@
       "kind": "backend",
       "path": "backend/main.py",
       "symbol": "app",
-      "evidence": { "file": "backend/main.py", "line": 3 },
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 3
+      },
       "confidence": "verified"
     }
   ],
@@ -93,7 +125,10 @@
       "loc": 18,
       "sha256": "970b14bae69628624bad25bcb94c667246d341ef4f0ce65e62ddb7e170ea2016",
       "line_ending": "LF",
-      "evidence": { "file": "backend/main.py", "line": 1 },
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 1
+      },
       "confidence": "verified"
     },
     {
@@ -102,7 +137,10 @@
       "loc": 14,
       "sha256": "fe5b922dc86088a90e8bda51f7b87153d63c921a1a358d214d85a94f9d27cffe",
       "line_ending": "LF",
-      "evidence": { "file": "package.json", "line": 1 },
+      "evidence": {
+        "file": "package.json",
+        "line": 1
+      },
       "confidence": "verified"
     },
     {
@@ -111,7 +149,10 @@
       "loc": 11,
       "sha256": "94d8d50038b758ec5c99a36bd22e49df82e63d60e9f838c0c5325112c5c32796",
       "line_ending": "LF",
-      "evidence": { "file": "src/api/client.js", "line": 1 },
+      "evidence": {
+        "file": "src/api/client.js",
+        "line": 1
+      },
       "confidence": "verified"
     },
     {
@@ -120,7 +161,10 @@
       "loc": 15,
       "sha256": "3bb2bf8d10d2f927b99fc4e9b14630c3c6d5da15fbe02854d7cc4c455c4bf3b7",
       "line_ending": "LF",
-      "evidence": { "file": "src/api/tasks.js", "line": 1 },
+      "evidence": {
+        "file": "src/api/tasks.js",
+        "line": 1
+      },
       "confidence": "verified"
     },
     {
@@ -129,7 +173,10 @@
       "loc": 22,
       "sha256": "8094323fe09748e07a82dcb8d14bb83ce8103b909577b4aaa54341247840a40b",
       "line_ending": "LF",
-      "evidence": { "file": "src/components/TaskBoard.jsx", "line": 1 },
+      "evidence": {
+        "file": "src/components/TaskBoard.jsx",
+        "line": 1
+      },
       "confidence": "verified"
     },
     {
@@ -138,7 +185,10 @@
       "loc": 15,
       "sha256": "ca96d9f94ec1d889784dfbec16624b2ca443db9f9dc8900864437335bb570750",
       "line_ending": "LF",
-      "evidence": { "file": "src/hooks/useTasks.js", "line": 1 },
+      "evidence": {
+        "file": "src/hooks/useTasks.js",
+        "line": 1
+      },
       "confidence": "verified"
     },
     {
@@ -147,7 +197,10 @@
       "loc": 8,
       "sha256": "c02933a0435e4608a4f0b53037627eaf4f5ae653b61768e6d18788ac7d0526a5",
       "line_ending": "LF",
-      "evidence": { "file": "tsconfig.json", "line": 1 },
+      "evidence": {
+        "file": "tsconfig.json",
+        "line": 1
+      },
       "confidence": "verified"
     }
   ],
@@ -159,7 +212,10 @@
       "line_start": 6,
       "line_end": 8,
       "enclosing_symbol": null,
-      "evidence": { "file": "backend/main.py", "line": 7 },
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 7
+      },
       "confidence": "verified"
     },
     {
@@ -169,7 +225,10 @@
       "line_start": 11,
       "line_end": 13,
       "enclosing_symbol": null,
-      "evidence": { "file": "backend/main.py", "line": 12 },
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 12
+      },
       "confidence": "verified"
     },
     {
@@ -179,7 +238,10 @@
       "line_start": 16,
       "line_end": 18,
       "enclosing_symbol": null,
-      "evidence": { "file": "backend/main.py", "line": 17 },
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 17
+      },
       "confidence": "verified"
     }
   ],
@@ -192,7 +254,10 @@
       "line": 6,
       "router_prefix": null,
       "dependencies": [],
-      "evidence": { "file": "backend/main.py", "line": 6 },
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 6
+      },
       "confidence": "verified"
     },
     {
@@ -203,7 +268,10 @@
       "line": 11,
       "router_prefix": null,
       "dependencies": [],
-      "evidence": { "file": "backend/main.py", "line": 11 },
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 11
+      },
       "confidence": "verified"
     },
     {
@@ -214,7 +282,10 @@
       "line": 16,
       "router_prefix": null,
       "dependencies": [],
-      "evidence": { "file": "backend/main.py", "line": 16 },
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 16
+      },
       "confidence": "verified"
     }
   ],
@@ -226,7 +297,10 @@
       "line": 3,
       "enclosing_symbol": "getTasks",
       "client": "axios",
-      "evidence": { "file": "src/api/tasks.js", "line": 3 },
+      "evidence": {
+        "file": "src/api/tasks.js",
+        "line": 3
+      },
       "confidence": "inferred"
     },
     {
@@ -236,7 +310,10 @@
       "line": 6,
       "enclosing_symbol": "addTask",
       "client": "wrapper",
-      "evidence": { "file": "src/api/tasks.js", "line": 6 },
+      "evidence": {
+        "file": "src/api/tasks.js",
+        "line": 6
+      },
       "confidence": "inferred"
     },
     {
@@ -246,7 +323,10 @@
       "line": 11,
       "enclosing_symbol": "removeTask",
       "client": "axios",
-      "evidence": { "file": "src/api/tasks.js", "line": 11 },
+      "evidence": {
+        "file": "src/api/tasks.js",
+        "line": 11
+      },
       "confidence": "inferred"
     }
   ],
@@ -258,7 +338,10 @@
       "file": "src/components/TaskBoard.jsx",
       "line": 17,
       "enclosing_symbol": "TaskBoard",
-      "evidence": { "file": "src/components/TaskBoard.jsx", "line": 17 },
+      "evidence": {
+        "file": "src/components/TaskBoard.jsx",
+        "line": 17
+      },
       "confidence": "inferred"
     }
   ],
@@ -274,7 +357,10 @@
         "label": "useEffect",
         "file": "src/components/TaskBoard.jsx",
         "line": 9,
-        "evidence": { "file": "src/components/TaskBoard.jsx", "line": 9 },
+        "evidence": {
+          "file": "src/components/TaskBoard.jsx",
+          "line": 9
+        },
         "confidence": "inferred"
       },
       "steps": [
@@ -288,7 +374,10 @@
           "line": 9,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "src/components/TaskBoard.jsx", "line": 9 },
+          "evidence": {
+            "file": "src/components/TaskBoard.jsx",
+            "line": 9
+          },
           "confidence": "inferred"
         },
         {
@@ -301,7 +390,10 @@
           "line": 3,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "src/api/tasks.js", "line": 3 },
+          "evidence": {
+            "file": "src/api/tasks.js",
+            "line": 3
+          },
           "confidence": "inferred"
         },
         {
@@ -314,7 +406,10 @@
           "line": 3,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "src/api/tasks.js", "line": 3 },
+          "evidence": {
+            "file": "src/api/tasks.js",
+            "line": 3
+          },
           "confidence": "inferred"
         },
         {
@@ -327,7 +422,10 @@
           "line": 6,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "backend/main.py", "line": 6 },
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 6
+          },
           "confidence": "inferred"
         },
         {
@@ -340,14 +438,22 @@
           "line": 7,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "backend/main.py", "line": 7 },
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 7
+          },
           "confidence": "verified"
         }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "src/components/TaskBoard.jsx", "line": 9 },
+      "evidence": {
+        "file": "src/components/TaskBoard.jsx",
+        "line": 9
+      },
       "confidence": "inferred"
     },
     {
@@ -358,7 +464,10 @@
         "label": "onClick",
         "file": "src/components/TaskBoard.jsx",
         "line": 17,
-        "evidence": { "file": "src/components/TaskBoard.jsx", "line": 17 },
+        "evidence": {
+          "file": "src/components/TaskBoard.jsx",
+          "line": 17
+        },
         "confidence": "inferred"
       },
       "steps": [
@@ -372,7 +481,10 @@
           "line": 17,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "src/components/TaskBoard.jsx", "line": 17 },
+          "evidence": {
+            "file": "src/components/TaskBoard.jsx",
+            "line": 17
+          },
           "confidence": "inferred"
         },
         {
@@ -385,7 +497,10 @@
           "line": 11,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "src/api/tasks.js", "line": 11 },
+          "evidence": {
+            "file": "src/api/tasks.js",
+            "line": 11
+          },
           "confidence": "inferred"
         },
         {
@@ -398,7 +513,10 @@
           "line": 11,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "src/api/tasks.js", "line": 11 },
+          "evidence": {
+            "file": "src/api/tasks.js",
+            "line": 11
+          },
           "confidence": "inferred"
         },
         {
@@ -411,7 +529,10 @@
           "line": 16,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "backend/main.py", "line": 16 },
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 16
+          },
           "confidence": "inferred"
         },
         {
@@ -424,14 +545,22 @@
           "line": 17,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "backend/main.py", "line": 17 },
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 17
+          },
           "confidence": "verified"
         }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "src/components/TaskBoard.jsx", "line": 17 },
+      "evidence": {
+        "file": "src/components/TaskBoard.jsx",
+        "line": 17
+      },
       "confidence": "inferred"
     },
     {
@@ -442,7 +571,10 @@
         "label": "useMutation",
         "file": "src/hooks/useTasks.js",
         "line": 10,
-        "evidence": { "file": "src/hooks/useTasks.js", "line": 10 },
+        "evidence": {
+          "file": "src/hooks/useTasks.js",
+          "line": 10
+        },
         "confidence": "inferred"
       },
       "steps": [
@@ -456,7 +588,10 @@
           "line": 10,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "src/hooks/useTasks.js", "line": 10 },
+          "evidence": {
+            "file": "src/hooks/useTasks.js",
+            "line": 10
+          },
           "confidence": "inferred"
         },
         {
@@ -469,7 +604,10 @@
           "line": 5,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "src/api/tasks.js", "line": 5 },
+          "evidence": {
+            "file": "src/api/tasks.js",
+            "line": 5
+          },
           "confidence": "inferred"
         },
         {
@@ -482,7 +620,10 @@
           "line": 6,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "src/api/tasks.js", "line": 6 },
+          "evidence": {
+            "file": "src/api/tasks.js",
+            "line": 6
+          },
           "confidence": "inferred"
         },
         {
@@ -495,7 +636,10 @@
           "line": 11,
           "order_basis": "framework_lifecycle",
           "conditional": false,
-          "evidence": { "file": "backend/main.py", "line": 11 },
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 11
+          },
           "confidence": "inferred"
         },
         {
@@ -508,14 +652,22 @@
           "line": 12,
           "order_basis": "source_order",
           "conditional": false,
-          "evidence": { "file": "backend/main.py", "line": 12 },
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 12
+          },
           "confidence": "verified"
         }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "src/hooks/useTasks.js", "line": 10 },
+      "evidence": {
+        "file": "src/hooks/useTasks.js",
+        "line": 10
+      },
       "confidence": "inferred"
     },
     {
@@ -526,18 +678,57 @@
         "label": "GET /api/tasks",
         "file": "backend/main.py",
         "line": 6,
-        "evidence": { "file": "backend/main.py", "line": 6 },
+        "evidence": {
+          "file": "backend/main.py",
+          "line": 6
+        },
         "confidence": "verified"
       },
       "steps": [
-        { "step_number": 1, "kind": "route", "name": "GET /api/tasks", "summary": "FastAPI route GET /api/tasks", "target": "list_tasks", "file": "backend/main.py", "line": 6, "order_basis": "framework_lifecycle", "conditional": false, "evidence": { "file": "backend/main.py", "line": 6 }, "confidence": "verified" },
-        { "step_number": 2, "kind": "handler", "name": "list_tasks", "summary": "Handler list_tasks", "target": "list_tasks", "file": "backend/main.py", "line": 7, "order_basis": "source_order", "conditional": false, "evidence": { "file": "backend/main.py", "line": 7 }, "confidence": "verified" }
+        {
+          "step_number": 1,
+          "kind": "route",
+          "name": "GET /api/tasks",
+          "summary": "FastAPI route GET /api/tasks",
+          "target": "list_tasks",
+          "file": "backend/main.py",
+          "line": 6,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 6
+          },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 2,
+          "kind": "handler",
+          "name": "list_tasks",
+          "summary": "Handler list_tasks",
+          "target": "list_tasks",
+          "file": "backend/main.py",
+          "line": 7,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 7
+          },
+          "confidence": "verified"
+        }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "backend/main.py", "line": 6 },
-      "confidence": "verified"
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 6
+      },
+      "confidence": "verified",
+      "provenance": "regression-only"
     },
     {
       "id": "route:POST:/api/tasks",
@@ -547,18 +738,57 @@
         "label": "POST /api/tasks",
         "file": "backend/main.py",
         "line": 11,
-        "evidence": { "file": "backend/main.py", "line": 11 },
+        "evidence": {
+          "file": "backend/main.py",
+          "line": 11
+        },
         "confidence": "verified"
       },
       "steps": [
-        { "step_number": 1, "kind": "route", "name": "POST /api/tasks", "summary": "FastAPI route POST /api/tasks", "target": "create_task", "file": "backend/main.py", "line": 11, "order_basis": "framework_lifecycle", "conditional": false, "evidence": { "file": "backend/main.py", "line": 11 }, "confidence": "verified" },
-        { "step_number": 2, "kind": "handler", "name": "create_task", "summary": "Handler create_task", "target": "create_task", "file": "backend/main.py", "line": 12, "order_basis": "source_order", "conditional": false, "evidence": { "file": "backend/main.py", "line": 12 }, "confidence": "verified" }
+        {
+          "step_number": 1,
+          "kind": "route",
+          "name": "POST /api/tasks",
+          "summary": "FastAPI route POST /api/tasks",
+          "target": "create_task",
+          "file": "backend/main.py",
+          "line": 11,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 11
+          },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 2,
+          "kind": "handler",
+          "name": "create_task",
+          "summary": "Handler create_task",
+          "target": "create_task",
+          "file": "backend/main.py",
+          "line": 12,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 12
+          },
+          "confidence": "verified"
+        }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "backend/main.py", "line": 11 },
-      "confidence": "verified"
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 11
+      },
+      "confidence": "verified",
+      "provenance": "regression-only"
     },
     {
       "id": "route:DELETE:/api/tasks/{task_id}",
@@ -568,18 +798,57 @@
         "label": "DELETE /api/tasks/{task_id}",
         "file": "backend/main.py",
         "line": 16,
-        "evidence": { "file": "backend/main.py", "line": 16 },
+        "evidence": {
+          "file": "backend/main.py",
+          "line": 16
+        },
         "confidence": "verified"
       },
       "steps": [
-        { "step_number": 1, "kind": "route", "name": "DELETE /api/tasks/{task_id}", "summary": "FastAPI route DELETE /api/tasks/{task_id}", "target": "delete_task", "file": "backend/main.py", "line": 16, "order_basis": "framework_lifecycle", "conditional": false, "evidence": { "file": "backend/main.py", "line": 16 }, "confidence": "verified" },
-        { "step_number": 2, "kind": "handler", "name": "delete_task", "summary": "Handler delete_task", "target": "delete_task", "file": "backend/main.py", "line": 17, "order_basis": "source_order", "conditional": false, "evidence": { "file": "backend/main.py", "line": 17 }, "confidence": "verified" }
+        {
+          "step_number": 1,
+          "kind": "route",
+          "name": "DELETE /api/tasks/{task_id}",
+          "summary": "FastAPI route DELETE /api/tasks/{task_id}",
+          "target": "delete_task",
+          "file": "backend/main.py",
+          "line": 16,
+          "order_basis": "framework_lifecycle",
+          "conditional": false,
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 16
+          },
+          "confidence": "verified"
+        },
+        {
+          "step_number": 2,
+          "kind": "handler",
+          "name": "delete_task",
+          "summary": "Handler delete_task",
+          "target": "delete_task",
+          "file": "backend/main.py",
+          "line": 17,
+          "order_basis": "source_order",
+          "conditional": false,
+          "evidence": {
+            "file": "backend/main.py",
+            "line": 17
+          },
+          "confidence": "verified"
+        }
       ],
-      "terminates": { "reason": "complete" },
+      "terminates": {
+        "reason": "complete"
+      },
       "truncated": false,
       "unresolved_notes": [],
-      "evidence": { "file": "backend/main.py", "line": 16 },
-      "confidence": "verified"
+      "evidence": {
+        "file": "backend/main.py",
+        "line": 16
+      },
+      "confidence": "verified",
+      "provenance": "regression-only"
     }
   ],
   "unresolved": [
@@ -589,7 +858,10 @@
       "why": "Unclassified fetch() call (dynamic URL or non-literal arguments)",
       "file": "src/api/tasks.js",
       "line": 14,
-      "evidence": { "file": "src/api/tasks.js", "line": 14 },
+      "evidence": {
+        "file": "src/api/tasks.js",
+        "line": 14
+      },
       "confidence": "uncertain"
     },
     {
@@ -598,7 +870,10 @@
       "why": "Undeclared non-relative alias cannot be resolved statically",
       "file": "src/components/TaskBoard.jsx",
       "line": 3,
-      "evidence": { "file": "src/components/TaskBoard.jsx", "line": 3 },
+      "evidence": {
+        "file": "src/components/TaskBoard.jsx",
+        "line": 3
+      },
       "confidence": "uncertain"
     }
   ]
