@@ -20,7 +20,7 @@ Teach the user **their own project** through real end-to-end execution flows so 
 Resolve `<skill_dir>` as the directory containing this `SKILL.md` file. Refer to all scripts and references relative to `<skill_dir>`.
 
 ## Interpreter Resolution & Fallback
-1. Probe for Python 3.10+ in order: `python3 --version`, then `python --version`, then `py -3 --version`. Never hardcode an absolute interpreter path.
+1. Probe for Python 3.10+ in order: `python3 --version`, then `python --version`, then `py -3 --version`. On Windows, if none are on `PATH`, also check `%LOCALAPPDATA%\Programs\Python\Python3*\python.exe` (newest version first). Never hardcode a user-specific absolute path in instructions.
 2. Let `<py>` be the first working command.
 3. If no Python 3.10+ interpreter is available, follow [references/manual_discovery.md](./references/manual_discovery.md) (every fact must be tagged `inferred`, never `verified`, and tell the user why).
 
